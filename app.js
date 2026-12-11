@@ -6051,6 +6051,9 @@ async function toggleTour360Gyroscope(forceState = null, fromUserTap = false) {
 }
 
 function generateEquirectangularPanoramaTexture(room, isNight) {
+  const safeRoom = room && typeof room === 'object'
+    ? room
+    : { name: 'Vista 360°', subtitle: 'Sube una panorámica 360° desde el editor', themeColor: '#161410' };
   const canvas = document.createElement('canvas');
   canvas.width = 4096;
   canvas.height = 2048;
@@ -6061,7 +6064,7 @@ function generateEquirectangularPanoramaTexture(room, isNight) {
   const bg = ctx.createLinearGradient(0, 0, 0, h);
   bg.addColorStop(0, '#07070a');
   bg.addColorStop(0.26, '#141318');
-  bg.addColorStop(0.72, room.themeColor || '#161410');
+  bg.addColorStop(0.72, safeRoom.themeColor || '#161410');
   bg.addColorStop(0.73, '#261c10');
   bg.addColorStop(1, '#0e0b07');
   ctx.fillStyle = bg;
@@ -6093,10 +6096,10 @@ function generateEquirectangularPanoramaTexture(room, isNight) {
   ctx.fillStyle = '#f5d77f';
   ctx.font = '700 52px "Cinzel", serif';
   ctx.textAlign = 'center';
-  ctx.fillText(room.name.toUpperCase(), w * 0.5, h * 0.435);
+  ctx.fillText(String(safeRoom.name || 'VISTA 360°').toUpperCase(), w * 0.5, h * 0.435);
   ctx.fillStyle = '#faf8f5';
   ctx.font = '500 34px "Jost", sans-serif';
-  ctx.fillText(room.subtitle || '', w * 0.5, h * 0.465);
+  ctx.fillText(safeRoom.subtitle || '', w * 0.5, h * 0.465);
 
   const tex = new THREE.CanvasTexture(canvas);
   tex.colorSpace = THREE.SRGBColorSpace;
@@ -7339,6 +7342,13 @@ function renderFinishesTabs() {
   if (!list) return;
 
   if (!Array.isArray(state.finishes?.tabs) || state.finishes.tabs.length === 0) {
+    if (isStructuresProject()) {
+      list.innerHTML = '';
+      if (pageInd) pageInd.textContent = '1 / 1';
+      if (prevBtn) prevBtn.disabled = true;
+      if (nextBtn) nextBtn.disabled = true;
+      return;
+    }
     state.finishes = structuredClone(defaultState.finishes);
   }
   const tabs = state.finishes.tabs;
@@ -11027,12 +11037,12 @@ window.addEventListener('DOMContentLoaded', async () => {
     state = createFreshProjectState(matchedPub || { code: '', buildingName: 'SALO Showroom' });
   }
 
-  syncProjectBrandingUI();
-  syncAvanceUI();
-  initTour360Viewer();
-  initModel3DViewer();
-  initFinishesComparator();
-  initLocationMap();
+  try { syncProjectBrandingUI(); } catch (e) { console.error('[SALO boot] syncProjectBrandingUI:', e); }
+  try { syncAvanceUI(); } catch (e) { console.error('[SALO boot] syncAvanceUI:', e); }
+  try { initTour360Viewer(); } catch (e) { console.error('[SALO boot] initTour360Viewer:', e); }
+  try { initModel3DViewer(); } catch (e) { console.error('[SALO boot] initModel3DViewer:', e); }
+  try { initFinishesComparator(); } catch (e) { console.error('[SALO boot] initFinishesComparator:', e); }
+  try { initLocationMap(); } catch (e) { console.error('[SALO boot] initLocationMap:', e); }
   bindEvents();
 
   renderPortalProjects();

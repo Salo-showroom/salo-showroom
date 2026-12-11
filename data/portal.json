@@ -1,8 +1,44 @@
 {
-  "publishVersion": "1795751219080",
-  "publishedAt": "2026-11-27T03:46:59.080Z",
+  "publishVersion": "1797004759778",
+  "publishedAt": "2026-12-11T15:59:19.778Z",
   "visitsScriptUrl": "https://script.google.com/macros/s/AKfycbz4XDuDUinem9hZzjQrFKxP2dZjrP1VekhQ3lmwHcDwnKuUOkYtPLiWNrWshdSMT6t9/exec",
   "projects": [
+    {
+      "code": "PRJ-007",
+      "projectType": "showroom",
+      "buildingName": "Galeria comercial Cochabamba Sr Bascope",
+      "subtitle": "Showroom Interactivo 3D · Panorámica · Plantas",
+      "whatsappPhone": "59173080076",
+      "published": true,
+      "requiresCode": true,
+      "accessCodeHash": "7178123ef887d5a59764ca6f96b0b120eb0bcac7693e50e6812d83a5eaec88e9",
+      "coverUrl": "./media/PRJ-007/proj-cover-1797004619245.jpg",
+      "createdAt": "2026-12-11"
+    },
+    {
+      "code": "PRJ-006",
+      "projectType": "showroom",
+      "buildingName": "Vivienda Flia Torrico",
+      "subtitle": "Showroom Interactivo 3D · Panorámica · Plantas",
+      "whatsappPhone": "59173080076",
+      "published": true,
+      "requiresCode": true,
+      "accessCodeHash": "831c968ebda3df9eab58b47664502c3d1ef9446093a9836eee8a465e9bacfffa",
+      "coverUrl": "./media/PRJ-006/proj-cover-1797003977234.jpg",
+      "createdAt": "2026-12-11"
+    },
+    {
+      "code": "PRJ-005",
+      "projectType": "showroom",
+      "buildingName": "Galería Comercial Rubi",
+      "subtitle": "Showroom Interactivo 3D · Panorámica · Plantas",
+      "whatsappPhone": "59173080076",
+      "published": true,
+      "requiresCode": true,
+      "accessCodeHash": "d96b3458b6e3b4ee3a2f6b79c3b62d10f6fd4b231439ffc00b637bac1817e795",
+      "coverUrl": "./media/PRJ-005/quick-mp-facade-day-1796999396964.jpg",
+      "createdAt": "2026-12-11"
+    },
     {
       "code": "PRJ-003",
       "projectType": "showroom",
