@@ -452,7 +452,7 @@
       "name": "Sótano",
       "badge": "NB -1",
       "floorNum": 1,
-      "dayPhoto": "./media/PRJ-008/quick-mp-floor-custom-1797493063421-da_ca4b760e.jpg",
+      "dayPhoto": "./media/PRJ-008/quick-mp-floor-custom-1797493063421-da_3e3da805.jpg",
       "nightPhoto": null,
       "plan2DPhoto": "./sample-assets/floor-piso9-plan.webp",
       "plan2DMediaKey": null,
@@ -577,16 +577,9 @@
       "name": "Sótano · Vista 360° #1",
       "subtitle": "Recorrido 360° exclusivo de Sótano",
       "themeColor": "#161410",
-      "customImageUrl": "./media/PRJ-008/quick-360-room-floor-custom-1797493063_f61bb0db.jpg",
+      "customImageUrl": "./media/PRJ-008/quick-360-room-floor-custom-1797493063_591d95f3.jpg",
       "mediaKey": null,
       "hotspots": [
-        {
-          "arrow": "floor-ring",
-          "label": "Gimnasio",
-          "targetRoomId": "room-1797494345055",
-          "lon": 160.22094542108272,
-          "lat": -9.731574974412837
-        },
         {
           "arrow": "door",
           "label": "Baño Damas",
@@ -633,13 +626,6 @@
       "mediaKey": null,
       "hotspots": [
         {
-          "arrow": "floor-ring",
-          "lon": 0,
-          "lat": -14,
-          "targetRoomId": "room-floor-custom-1797493063421-1",
-          "label": "Regresar"
-        },
-        {
           "arrow": "up-left",
           "label": "Sanitarios",
           "targetRoomId": "room-1797494447448",
@@ -665,13 +651,6 @@
       "customImageUrl": "./media/PRJ-008/pano360-room-1797494447448.jpg",
       "mediaKey": null,
       "hotspots": [
-        {
-          "arrow": "floor-ring",
-          "lon": 0,
-          "lat": -14,
-          "targetRoomId": "room-1797494407521",
-          "label": "Regresar"
-        },
         {
           "arrow": "up-right",
           "label": "Volver",
