@@ -1,0 +1,881 @@
+{
+  "project": {
+    "code": "PRJ-008",
+    "projectType": "showroom",
+    "requiresCode": true,
+    "shortName": "SALO SHOWROOM",
+    "buildingName": "Edificio Murillo",
+    "fullTitle": "SALO SHOWROOM · Edificio Murillo",
+    "subtitle": "Showroom Interactivo 3D · Panorámica · Plantas",
+    "logoUrl": null,
+    "logoMediaKey": null,
+    "showLogo": false,
+    "logoSizePx": 48,
+    "logoOpacity": 100,
+    "logoPosition": "pos-above-exterior",
+    "whatsappPhone": "59173080076",
+    "whatsappCustomUrl": "",
+    "whatsappMessage": "Hola, deseo recibir información sobre el proyecto."
+  },
+  "intro": {
+    "enabled": false,
+    "defaultVideo": "./sample-assets/transition-fly.mp4",
+    "mediaKey": null,
+    "customName": null
+  },
+  "unitsConfig": {
+    "showTab": true,
+    "displayMode": "departments"
+  },
+  "finishesConfig": {
+    "showTab": true
+  },
+  "model3dConfig": {
+    "showTab": true
+  },
+  "avance": {
+    "percent": 68,
+    "delivery": "Diciembre 2026",
+    "stage": "Terminaciones & Fachada"
+  },
+  "activeView": "masterplan",
+  "isNightMode": false,
+  "is2DPlanMode": false,
+  "showAvailability": true,
+  "exteriorAngleIndex": 0,
+  "exteriorAngles": [
+    {
+      "id": "angle-0",
+      "angleDeg": 0,
+      "label": "Fachada Principal",
+      "photo": "./media/PRJ-008/quick-mp-facade-day-1797492733133.jpg",
+      "nightPhoto": "./sample-assets/render-nocturno.jpg",
+      "mediaKey": null,
+      "nightMediaKey": null
+    },
+    {
+      "id": "angle-90",
+      "angleDeg": 90,
+      "label": "Vista Complejo",
+      "photo": "./sample-assets/masterplan-render.jpg",
+      "nightPhoto": "./sample-assets/render-nocturno.jpg",
+      "mediaKey": null,
+      "nightMediaKey": null
+    },
+    {
+      "id": "angle-180",
+      "angleDeg": 180,
+      "label": "Amenities & Sky Deck",
+      "photo": "./sample-assets/render-amenities.jpg",
+      "nightPhoto": "./sample-assets/render-nocturno.jpg",
+      "mediaKey": null,
+      "nightMediaKey": null
+    },
+    {
+      "id": "angle-270",
+      "angleDeg": 270,
+      "label": "Perspectiva Nocturna",
+      "photo": "./sample-assets/render-nocturno.jpg",
+      "nightPhoto": "./sample-assets/render-nocturno.jpg",
+      "mediaKey": null,
+      "nightMediaKey": null
+    }
+  ],
+  "activeLevelId": "facade",
+  "activeTour360LevelId": null,
+  "selectedUnitId": "u-ext-p9",
+  "zoom": 1,
+  "pan": {
+    "x": 0,
+    "y": 0
+  },
+  "isPlacingDirectPlanPoint": false,
+  "planPoints": [],
+  "visibleFields": {
+    "availability": true,
+    "name": true,
+    "area": true,
+    "rooms": true,
+    "baths": true,
+    "kitchen": true,
+    "price": true,
+    "pinButton": true,
+    "columns": true,
+    "beams": true,
+    "slabs2Way": true,
+    "solidSlabs": true,
+    "dropPanelSlabs": true
+  },
+  "visibleFieldsByLevel": {
+    "facade": {
+      "availability": true,
+      "name": true,
+      "area": true,
+      "rooms": false,
+      "baths": false,
+      "kitchen": false,
+      "price": false,
+      "pinButton": false,
+      "columns": true,
+      "beams": true,
+      "slabs2Way": true,
+      "solidSlabs": true,
+      "dropPanelSlabs": true
+    },
+    "floor-custom-1797493063421": {
+      "availability": false,
+      "name": true,
+      "area": true,
+      "rooms": false,
+      "baths": false,
+      "kitchen": false,
+      "price": false,
+      "pinButton": false,
+      "columns": true,
+      "beams": true,
+      "slabs2Way": true,
+      "solidSlabs": true,
+      "dropPanelSlabs": true
+    }
+  },
+  "imageAdjustments": {
+    "facade": {
+      "fit": "cover",
+      "scale": 83,
+      "x": 0,
+      "y": -2
+    },
+    "masterplan": {
+      "fit": "cover",
+      "scale": 100,
+      "x": 0,
+      "y": 0
+    },
+    "floor-9": {
+      "fit": "contain",
+      "scale": 100,
+      "x": 0,
+      "y": 0
+    },
+    "floor-20": {
+      "fit": "contain",
+      "scale": 100,
+      "x": 0,
+      "y": 0
+    },
+    "floor-35": {
+      "fit": "contain",
+      "scale": 100,
+      "x": 0,
+      "y": 0
+    },
+    "floor-azotea": {
+      "fit": "contain",
+      "scale": 100,
+      "x": 0,
+      "y": 0
+    },
+    "floor-custom-1797493063421": {
+      "fit": "contain",
+      "scale": 100,
+      "x": 0,
+      "y": 0
+    }
+  },
+  "transitions": {
+    "globalEnabled": true,
+    "slots": [
+      {
+        "id": "floor_to_floor",
+        "fromLevelId": "any_floor",
+        "toLevelId": "any_floor",
+        "label": "Cambio entre Pisos (General)",
+        "enabled": false,
+        "transitionType": "video",
+        "defaultVideo": "./sample-assets/transition-floors.mp4",
+        "mediaKey": null,
+        "customName": null,
+        "img1Url": null,
+        "img1Key": null,
+        "img2Url": null,
+        "img2Key": null
+      },
+      {
+        "id": "to_tour360",
+        "fromLevelId": "any",
+        "toLevelId": "tour360",
+        "label": "Ingreso a Recorrido 360°",
+        "enabled": false,
+        "transitionType": "video",
+        "defaultVideo": "./sample-assets/transition-planta3d.mp4",
+        "mediaKey": null,
+        "customName": null,
+        "img1Url": null,
+        "img1Key": null,
+        "img2Url": null,
+        "img2Key": null
+      },
+      {
+        "id": "to_model3d",
+        "fromLevelId": "any",
+        "toLevelId": "model3d",
+        "label": "Ingreso a Maqueta 3D",
+        "enabled": false,
+        "transitionType": "video",
+        "defaultVideo": "./sample-assets/transition-fly.mp4",
+        "mediaKey": null,
+        "customName": null,
+        "img1Url": null,
+        "img1Key": null,
+        "img2Url": null,
+        "img2Key": null
+      },
+      {
+        "id": "trans-ext-to-floor-custom-1797493063421",
+        "fromLevelId": "facade",
+        "toLevelId": "floor-custom-1797493063421",
+        "label": "Exterior Principal → Sótano",
+        "enabled": false,
+        "transitionType": "none",
+        "defaultVideo": "./sample-assets/transition-floors.mp4",
+        "mediaKey": null,
+        "customName": null,
+        "img1Url": null,
+        "img1Key": null,
+        "img2Url": null,
+        "img2Key": null
+      }
+    ]
+  },
+  "cameras3D": [
+    {
+      "id": "cam-aerial",
+      "name": "Vista Torre",
+      "floorNum": 0,
+      "camPos": [
+        19,
+        15,
+        21
+      ],
+      "lookAt": [
+        0,
+        5.5,
+        0
+      ]
+    },
+    {
+      "id": "cam-living",
+      "name": "Living PB",
+      "floorNum": 1,
+      "camPos": [
+        -3.2,
+        2.2,
+        2.2
+      ],
+      "lookAt": [
+        -3.2,
+        1.2,
+        -2.5
+      ]
+    },
+    {
+      "id": "cam-kitchen",
+      "name": "Cocina",
+      "floorNum": 1,
+      "camPos": [
+        2.8,
+        2.2,
+        2.2
+      ],
+      "lookAt": [
+        2.4,
+        1.2,
+        -2
+      ]
+    },
+    {
+      "id": "cam-floor2",
+      "name": "Piso 2°",
+      "floorNum": 2,
+      "camPos": [
+        10,
+        9.8,
+        11
+      ],
+      "lookAt": [
+        0,
+        3.4,
+        -1
+      ]
+    },
+    {
+      "id": "cam-floor3",
+      "name": "Piso 3°",
+      "floorNum": 3,
+      "camPos": [
+        10,
+        13,
+        11
+      ],
+      "lookAt": [
+        0,
+        6.8,
+        -1
+      ]
+    },
+    {
+      "id": "cam-penthouse",
+      "name": "Penthouse",
+      "floorNum": 4,
+      "camPos": [
+        10,
+        16.5,
+        11
+      ],
+      "lookAt": [
+        0,
+        10.2,
+        -1
+      ]
+    }
+  ],
+  "floors3D": [
+    {
+      "id": "f3d-0",
+      "num": 0,
+      "name": "Edificio Completo",
+      "badge": "Todos",
+      "heightCut": 16.5,
+      "camPos": [
+        19,
+        15,
+        21
+      ],
+      "lookAt": [
+        0,
+        5.5,
+        0
+      ]
+    },
+    {
+      "id": "f3d-4",
+      "num": 4,
+      "name": "Piso 4° · Penthouse",
+      "badge": "Nivel 4",
+      "heightCut": 13.8,
+      "camPos": [
+        10,
+        16.5,
+        11
+      ],
+      "lookAt": [
+        0,
+        10.2,
+        -1
+      ]
+    },
+    {
+      "id": "f3d-3",
+      "num": 3,
+      "name": "Piso 3° · Suites",
+      "badge": "Nivel 3",
+      "heightCut": 10.1,
+      "camPos": [
+        10,
+        13,
+        11
+      ],
+      "lookAt": [
+        0,
+        6.8,
+        -1
+      ]
+    },
+    {
+      "id": "f3d-2",
+      "num": 2,
+      "name": "Piso 2° · Tipo",
+      "badge": "Nivel 2",
+      "heightCut": 6.7,
+      "camPos": [
+        10,
+        9.8,
+        11
+      ],
+      "lookAt": [
+        0,
+        3.4,
+        -1
+      ]
+    },
+    {
+      "id": "f3d-1",
+      "num": 1,
+      "name": "Piso 1° · Planta Baja",
+      "badge": "Nivel 1",
+      "heightCut": 3.3,
+      "camPos": [
+        11,
+        7.2,
+        13
+      ],
+      "lookAt": [
+        0,
+        0.8,
+        0
+      ]
+    }
+  ],
+  "levels": [
+    {
+      "id": "facade",
+      "name": "Exterior Principal",
+      "badge": "Exterior",
+      "floorNum": 0,
+      "dayPhoto": "./media/PRJ-008/quick-mp-facade-day-1797492733133.jpg",
+      "nightPhoto": "./sample-assets/render-nocturno.jpg",
+      "plan2DPhoto": "./sample-assets/masterplan-render.jpg",
+      "dayMediaKey": null,
+      "nightMediaKey": null,
+      "hasTour360": true,
+      "transitionType": "none",
+      "transitionVideo": null,
+      "transitionMediaKey": null,
+      "transImg1": null,
+      "transImg1Key": null,
+      "transImg2": null,
+      "transImg2Key": null,
+      "plan2DMediaKey": null
+    },
+    {
+      "id": "floor-custom-1797493063421",
+      "name": "Sótano",
+      "badge": "NB -1",
+      "floorNum": 1,
+      "dayPhoto": "./media/PRJ-008/quick-mp-floor-custom-1797493063421-da_ca4b760e.jpg",
+      "nightPhoto": null,
+      "plan2DPhoto": "./sample-assets/floor-piso9-plan.webp",
+      "plan2DMediaKey": null,
+      "dayMediaKey": null,
+      "nightMediaKey": null,
+      "hasTour360": true,
+      "transitionType": "none",
+      "transitionMediaKey": null,
+      "transitionVideoName": null,
+      "transImg1": null,
+      "transImg1Key": null,
+      "transImg2": null,
+      "transImg2Key": null,
+      "transitionVideo": null
+    }
+  ],
+  "units": [
+    {
+      "id": "u-poly-1797492890512",
+      "code": "Sótano",
+      "buttonText": "Unidad 2 · 150 m²",
+      "type": "Ambiente / Unidad",
+      "levelId": "facade",
+      "targetLevelId": "floor-custom-1797493063421",
+      "transitionVideo": "auto",
+      "floorNum": 1,
+      "floorLabel": "Exterior Principal",
+      "area": 400,
+      "beds": 3,
+      "baths": 2,
+      "kitchens": 1,
+      "columns": 0,
+      "beams": 0,
+      "slabs2Way": 0,
+      "solidSlabs": 0,
+      "dropPanelSlabs": 0,
+      "price": 165000,
+      "orientation": "Vista",
+      "status": "reserved",
+      "showAvailability": true,
+      "defaultRoom360": null,
+      "customLines": [],
+      "customButtons": [],
+      "center": {
+        "x": 49.79,
+        "y": 89.1
+      },
+      "polygon": [
+        {
+          "x": 35.6,
+          "y": 78.9
+        },
+        {
+          "x": 64.2,
+          "y": 78.9
+        },
+        {
+          "x": 64.75,
+          "y": 99.12
+        },
+        {
+          "x": 34.63,
+          "y": 99.12
+        }
+      ]
+    }
+  ],
+  "renderedViewsGallery": [
+    {
+      "id": "rv-1",
+      "title": "Rooftop & Piscina Climatizada",
+      "url": "./sample-assets/render-amenities.jpg",
+      "mediaKey": null,
+      "nightUrl": null,
+      "nightMediaKey": null
+    },
+    {
+      "id": "rv-2",
+      "title": "Planta 3D Amoblada Piso 9°",
+      "url": "./sample-assets/floor-piso9-3d.jpg",
+      "mediaKey": null,
+      "nightUrl": null,
+      "nightMediaKey": null
+    },
+    {
+      "id": "rv-3",
+      "title": "Interior Living & Comedor Integrado",
+      "url": "./sample-assets/render-interior-1.jpg",
+      "mediaKey": null,
+      "nightUrl": null,
+      "nightMediaKey": null
+    },
+    {
+      "id": "rv-4",
+      "title": "Fachada Nocturna Iluminada",
+      "url": "./sample-assets/render-nocturno.jpg",
+      "mediaKey": null,
+      "nightUrl": null,
+      "nightMediaKey": null
+    },
+    {
+      "id": "rv-5",
+      "title": "Planta 3D Piso 35° Penthouse",
+      "url": "./sample-assets/floor-piso35-3d.jpg",
+      "mediaKey": null,
+      "nightUrl": null,
+      "nightMediaKey": null
+    },
+    {
+      "id": "rv-6",
+      "title": "Azotea & Sky Deck Piso 36°",
+      "url": "./sample-assets/floor-azotea-3d.jpg",
+      "mediaKey": null,
+      "nightUrl": null,
+      "nightMediaKey": null
+    }
+  ],
+  "rooms360": [
+    {
+      "id": "room-floor-custom-1797493063421-1",
+      "levelId": "floor-custom-1797493063421",
+      "name": "Sótano · Vista 360° #1",
+      "subtitle": "Recorrido 360° exclusivo de Sótano",
+      "themeColor": "#161410",
+      "customImageUrl": "./media/PRJ-008/quick-360-room-floor-custom-1797493063_f61bb0db.jpg",
+      "mediaKey": null,
+      "hotspots": [
+        {
+          "arrow": "floor-ring",
+          "label": "Gimnasio",
+          "targetRoomId": "room-1797494345055",
+          "lon": 160.22094542108272,
+          "lat": -9.731574974412837
+        },
+        {
+          "arrow": "door",
+          "label": "Baño Damas",
+          "targetRoomId": "room-1797494407521",
+          "lon": -10.24840782455447,
+          "lat": -3.5742838918611994
+        },
+        {
+          "arrow": "door",
+          "label": "Baño Varones",
+          "targetRoomId": "room-1797494506385",
+          "lon": 27.720620265392814,
+          "lat": -1.6772361285174129
+        }
+      ],
+      "customNightImageUrl": null,
+      "nightMediaKey": null
+    },
+    {
+      "id": "room-1797494345055",
+      "levelId": "floor-custom-1797493063421",
+      "name": "2",
+      "subtitle": "Panorama 360° HD",
+      "customImageUrl": "./media/PRJ-008/pano360-room-1797494345055.jpg",
+      "mediaKey": null,
+      "hotspots": [
+        {
+          "arrow": "floor-ring",
+          "lon": 0,
+          "lat": -14,
+          "targetRoomId": "room-floor-custom-1797493063421-1",
+          "label": "Regresar"
+        }
+      ],
+      "customNightImageUrl": null,
+      "nightMediaKey": null
+    },
+    {
+      "id": "room-1797494407521",
+      "levelId": "floor-custom-1797493063421",
+      "name": "damas 1",
+      "subtitle": "Panorama 360° HD",
+      "customImageUrl": "./media/PRJ-008/quick-360-room-1797494407521-day-1797494551463.jpg",
+      "mediaKey": null,
+      "hotspots": [
+        {
+          "arrow": "floor-ring",
+          "lon": 0,
+          "lat": -14,
+          "targetRoomId": "room-floor-custom-1797493063421-1",
+          "label": "Regresar"
+        },
+        {
+          "arrow": "up-left",
+          "label": "Sanitarios",
+          "targetRoomId": "room-1797494447448",
+          "lon": 86.12849769701947,
+          "lat": 0.8007586482653348
+        },
+        {
+          "arrow": "floor-ring",
+          "label": "Volver",
+          "targetRoomId": "room-floor-custom-1797493063421-1",
+          "lon": -93.27886627930629,
+          "lat": -11.609400702445342
+        }
+      ],
+      "customNightImageUrl": null,
+      "nightMediaKey": null
+    },
+    {
+      "id": "room-1797494447448",
+      "levelId": "floor-custom-1797493063421",
+      "name": "damas 2",
+      "subtitle": "Panorama 360° HD",
+      "customImageUrl": "./media/PRJ-008/pano360-room-1797494447448.jpg",
+      "mediaKey": null,
+      "hotspots": [
+        {
+          "arrow": "floor-ring",
+          "lon": 0,
+          "lat": -14,
+          "targetRoomId": "room-1797494407521",
+          "label": "Regresar"
+        },
+        {
+          "arrow": "up-right",
+          "label": "Volver",
+          "targetRoomId": "room-1797494407521",
+          "lon": -144.64062248755556,
+          "lat": -2.031173319565159
+        }
+      ],
+      "customNightImageUrl": null,
+      "nightMediaKey": null
+    },
+    {
+      "id": "room-1797494506385",
+      "levelId": "floor-custom-1797493063421",
+      "name": "varones 1",
+      "subtitle": "Panorama 360° HD",
+      "customImageUrl": "./media/PRJ-008/quick-360-room-1797494506385-day-1797494536596.jpg",
+      "mediaKey": null,
+      "hotspots": [
+        {
+          "arrow": "up-right",
+          "label": "Volver",
+          "targetRoomId": "room-floor-custom-1797493063421-1",
+          "lon": -90.01594160827612,
+          "lat": -11.398236058190367
+        },
+        {
+          "arrow": "floor-ring",
+          "label": "Sanitarios varones",
+          "targetRoomId": "room-1797494593442",
+          "lon": 99.96830492516719,
+          "lat": -9.230157409983265
+        }
+      ],
+      "customNightImageUrl": null,
+      "nightMediaKey": null
+    },
+    {
+      "id": "room-1797494593442",
+      "levelId": "floor-custom-1797493063421",
+      "name": "varones 2",
+      "subtitle": "Panorama 360° HD",
+      "customImageUrl": "./media/PRJ-008/pano360-room-1797494593442.jpg",
+      "mediaKey": null,
+      "hotspots": [
+        {
+          "arrow": "floor-ring",
+          "lon": 0,
+          "lat": -14,
+          "targetRoomId": "room-1797494506385",
+          "label": "Regresar"
+        }
+      ],
+      "customNightImageUrl": null,
+      "nightMediaKey": null
+    }
+  ],
+  "activeRoom360Id": "living",
+  "isPlacingHotspot360": false,
+  "pendingHotspotCoords": {
+    "lon": 0,
+    "lat": 0
+  },
+  "finishes": {
+    "activeTabId": "tab-living",
+    "tabs": [
+      {
+        "id": "tab-living",
+        "name": "🛋️ Living & Comedor",
+        "leftId": "f-liv-1",
+        "rightId": "f-liv-2",
+        "items": [
+          {
+            "id": "f-liv-1",
+            "name": "Obsidian Gold · Mármol Sahara Noir",
+            "url": "./sample-assets/render-interior-1.jpg",
+            "mediaKey": null,
+            "palette": "obsidian_gold"
+          },
+          {
+            "id": "f-liv-2",
+            "name": "Roble Natural & Cuarzo Calacatta",
+            "url": "./sample-assets/render-amenities.jpg",
+            "mediaKey": null,
+            "palette": "nordic"
+          },
+          {
+            "id": "f-liv-3",
+            "name": "Porcelanato Gris & Hormigón",
+            "url": "./sample-assets/render-nocturno.jpg",
+            "mediaKey": null,
+            "palette": "minimal"
+          }
+        ]
+      },
+      {
+        "id": "tab-kitchen",
+        "name": "🍳 Cocina",
+        "leftId": "f-kit-1",
+        "rightId": "f-kit-2",
+        "items": [
+          {
+            "id": "f-kit-1",
+            "name": "Isla Mármol Negro & Latón",
+            "url": null,
+            "mediaKey": null,
+            "palette": "obsidian_gold"
+          },
+          {
+            "id": "f-kit-2",
+            "name": "Cuarzo Blanco & Madera Clara",
+            "url": null,
+            "mediaKey": null,
+            "palette": "nordic"
+          }
+        ]
+      },
+      {
+        "id": "tab-bath",
+        "name": "🛁 Baños",
+        "leftId": "f-bth-1",
+        "rightId": "f-bth-2",
+        "items": [
+          {
+            "id": "f-bth-1",
+            "name": "Piedra Sinterizada & Grifería Dorada",
+            "url": null,
+            "mediaKey": null,
+            "palette": "obsidian_gold"
+          },
+          {
+            "id": "f-bth-2",
+            "name": "Travertino Mate & Negro Mate",
+            "url": null,
+            "mediaKey": null,
+            "palette": "minimal"
+          }
+        ]
+      },
+      {
+        "id": "tab-bedroom",
+        "name": "🛏️ Dormitorios",
+        "leftId": "f-bed-1",
+        "rightId": "f-bed-2",
+        "items": [
+          {
+            "id": "f-bed-1",
+            "name": "Nogal Americano & Lino Arena",
+            "url": null,
+            "mediaKey": null,
+            "palette": "nordic"
+          },
+          {
+            "id": "f-bed-2",
+            "name": "Suite Obsidiana & Iluminación LED",
+            "url": null,
+            "mediaKey": null,
+            "palette": "obsidian_gold"
+          }
+        ]
+      }
+    ]
+  },
+  "location": {
+    "lat": -17.783327,
+    "lng": -63.18214,
+    "zoom": 13,
+    "placeName": "Equipetrol · Santa Cruz",
+    "pois": [
+      {
+        "id": "poi-1",
+        "name": "Ventura Mall",
+        "icon": "🛍️",
+        "color": "#d4af37",
+        "note": "3 min · 850 m",
+        "lat": -17.7544,
+        "lng": -63.1996
+      },
+      {
+        "id": "poi-2",
+        "name": "Parque Urbano Central",
+        "icon": "🌳",
+        "color": "#22c55e",
+        "note": "5 min · 1.4 km",
+        "lat": -17.7918,
+        "lng": -63.173
+      },
+      {
+        "id": "poi-3",
+        "name": "Clínica Foianini",
+        "icon": "🏥",
+        "color": "#38bdf8",
+        "note": "4 min · 1.1 km",
+        "lat": -17.7785,
+        "lng": -63.1892
+      }
+    ]
+  },
+  "customModel3D": {
+    "name": null,
+    "ext": null,
+    "url": null,
+    "mtlUrl": null,
+    "mediaKey": null,
+    "mtlMediaKey": null
+  }
+}

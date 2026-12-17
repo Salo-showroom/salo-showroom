@@ -1,8 +1,20 @@
 {
-  "publishVersion": "1797004759778",
-  "publishedAt": "2026-12-11T15:59:19.778Z",
+  "publishVersion": "1797494872953",
+  "publishedAt": "2026-12-17T08:07:52.953Z",
   "visitsScriptUrl": "https://script.google.com/macros/s/AKfycbz4XDuDUinem9hZzjQrFKxP2dZjrP1VekhQ3lmwHcDwnKuUOkYtPLiWNrWshdSMT6t9/exec",
   "projects": [
+    {
+      "code": "PRJ-008",
+      "projectType": "showroom",
+      "buildingName": "Edificio Murillo",
+      "subtitle": "Showroom Interactivo 3D · Panorámica · Plantas",
+      "whatsappPhone": "59173080076",
+      "published": true,
+      "requiresCode": true,
+      "accessCodeHash": "c21dc392ec994e56b177011893e77f5d32f14327baa81cb4101ca8590b6ce69a",
+      "coverUrl": "./media/PRJ-008/quick-mp-facade-day-1797492733133.jpg",
+      "createdAt": "2026-12-17"
+    },
     {
       "code": "PRJ-007",
       "projectType": "showroom",
