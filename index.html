@@ -459,7 +459,7 @@
     <div class="editor-quick-strip" id="editor-quick-strip" data-editor-only>
       <button class="glass-pill-btn" id="btn-open-exterior-manager" title="Cambiar vista principal, añadir fotos exteriores y video de intro">🖼️ Vistas / Intro</button>
       <button class="glass-pill-btn" id="btn-draw-polygon" title="Trazar y guardar polígonos">✏️ Polígono</button>
-      <button class="glass-pill-btn" id="btn-add-direct-plan-point" title="Colocar un punto directo sobre el Plano en Planta hacia una Imagen o PDF">📍 Punto en Plano</button>
+      <button class="glass-pill-btn" id="btn-add-direct-plan-point" title="Colocar un botón directo sobre la imagen de planta (Etiqueta, Foto, 360° o PDF)">📍 Botón en Planta</button>
       <button class="glass-pill-btn" id="btn-open-floor-creator" title="Crear o eliminar pisos / niveles">🏗️ Pisos</button>
       <button class="glass-pill-btn" id="btn-adjust-image" title="Acomodar imagen activa">🎛️ Encuadre</button>
       <button class="glass-pill-btn" id="btn-quick-transitions" title="Gestor de Transiciones (Solo Editor)">🎬 Transiciones</button>
@@ -789,6 +789,12 @@
             </div>
           </div>
 
+          <!-- 6B. Asignación rápida de Piso Destino (Solo Editor) -->
+          <div id="drawer-assign-floor-wrap" data-editor-only style="background:rgba(212,175,55,0.06);border:1px solid var(--gold-border);border-radius:10px;padding:7px 9px;display:flex;flex-direction:column;gap:5px;">
+            <label for="drawer-assign-target-level" style="font-size:10px;font-weight:700;color:var(--gold-bright);letter-spacing:0.4px;">🏢 Asignar Piso Destino al Polígono:</label>
+            <select id="drawer-assign-target-level" style="width:100%;background:rgba(10,12,18,0.88);border:1px solid var(--gold-border);color:var(--ink-white);border-radius:7px;padding:6px 8px;font-size:11.5px;font-family:inherit;cursor:pointer;"></select>
+          </div>
+
           <!-- 7. Vista previa de la Planta Foto-Render -->
           <div id="drawer-floor-preview-wrap" style="background:rgba(255,255,255,0.03);border:1px solid var(--gold-border);border-radius:10px;padding:7px;">
             <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;font-size:10px;color:var(--gold-bright);">
@@ -846,6 +852,16 @@
         </div>
         <div class="tour360-canvas-container" id="tour360-container">
           <div id="tour360-hotspots-layer"></div>
+          <div class="tour360-info-card" id="tour360-info-card" role="dialog" aria-live="polite" aria-label="Información del elemento">
+            <div class="t360-info-card-head">
+              <div class="t360-info-title-wrap">
+                <span class="t360-info-dot" id="t360-info-dot"></span>
+                <strong id="t360-info-title">Elemento</strong>
+              </div>
+              <button type="button" class="icon-btn" id="btn-close-t360-info" aria-label="Cerrar información" style="width:26px;height:26px;flex-shrink:0;">✕</button>
+            </div>
+            <div class="t360-info-desc" id="t360-info-desc"></div>
+          </div>
         </div>
 
         <!-- Left & Right Mid-Edge Room Step Arrows -->
@@ -900,6 +916,9 @@
           <div style="display:flex;flex-direction:column;gap:5px;">
             <button class="action-btn gold-cta" id="btn-360-add-hotspot" style="grid-column:auto;" data-editor-only>
               ⭕ Añadir Botón de Piso / Flecha 360°
+            </button>
+            <button class="action-btn" id="btn-360-add-info" style="grid-column:auto;" data-editor-only>
+              ℹ️ Añadir Info en Foto 360°
             </button>
             <label class="action-btn" style="cursor:pointer;" data-editor-only>
               🖼️ Subir Imagen 360° para este Piso
@@ -1587,17 +1606,21 @@
           </div>
         </div>
 
-        <!-- Nivel Destino + Opción directa de Crear Piso -->
+        <!-- Nivel donde vive el Polígono + Nivel Destino + Opción directa de Crear Piso -->
         <div class="form-grid-2">
+          <div class="field-col" id="poly-host-level-wrap">
+            <label for="poly-input-host-level">Piso donde está dibujado este Polígono:</label>
+            <select id="poly-input-host-level"></select>
+          </div>
           <div class="field-col">
             <label for="poly-input-target-level">Piso / Nivel Destino al Entrar:</label>
             <select id="poly-input-target-level"></select>
           </div>
-          <div class="field-col" style="justify-content:flex-end;">
-            <button type="button" class="action-btn" id="btn-poly-modal-create-floor">
-              🏗️ Crear Nuevo Piso para este Polígono
-            </button>
-          </div>
+        </div>
+        <div style="display:flex;">
+          <button type="button" class="action-btn" id="btn-poly-modal-create-floor" style="width:100%;">
+            🏗️ Crear Nuevo Piso para este Polígono
+          </button>
         </div>
 
         <!-- CONSTRUCTOR DE LÍNEAS ILIMITADAS (Texto + Número + Unidad O Descripción Libre) -->
@@ -1730,6 +1753,34 @@
         <div style="display:flex;gap:8px;">
           <button class="action-btn gold-cta" id="btn-save-hs360-modal" style="flex:1;grid-column:auto;">✅ Guardar Botón 360°</button>
           <button class="action-btn" id="btn-cancel-hs360-modal">Cancelar</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== MODAL 2B: ETIQUETA DE INFORMACIÓN ANCLADA EN 360° ==================== -->
+    <div class="modal-backdrop" id="modal-hs360-info">
+      <div class="luxury-modal" style="max-width:460px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <h3 id="hs360-info-modal-title" style="font-family:var(--font-display);color:var(--gold-bright);font-size:15px;">
+            ℹ️ Añadir Información en Foto 360°
+          </h3>
+          <button type="button" class="icon-btn" id="btn-close-hs360-info">✕</button>
+        </div>
+        <div class="field-col">
+          <label for="hs360-info-input-title">1. Título del Mueble / Elemento:</label>
+          <input type="text" id="hs360-info-input-title" placeholder="Ej: Sofá Modular / Mesón de Cuarzo / Iluminación" />
+        </div>
+        <div class="field-col">
+          <label for="hs360-info-input-desc">2. Descripción (se mostrará al acercar el mouse o tocar el ícono):</label>
+          <textarea id="hs360-info-input-desc" rows="4" placeholder="Escribe los detalles, materiales, medidas o características de este elemento..." style="width:100%;background:rgba(255,255,255,0.05);border:1px solid var(--gold-border);color:#fff;padding:9px 10px;border-radius:8px;font-size:12.5px;font-family:inherit;resize:vertical;"></textarea>
+        </div>
+        <div class="field-col">
+          <label for="hs360-info-input-color">3. Color del Ícono Sutil:</label>
+          <input type="color" id="hs360-info-input-color" value="#f5d77f" style="height:36px;width:100%;border-radius:8px;border:1px solid var(--gold-border);background:transparent;cursor:pointer;" />
+        </div>
+        <div style="display:flex;gap:8px;">
+          <button type="button" class="action-btn gold-cta" id="btn-save-hs360-info" style="flex:1;grid-column:auto;">💾 Guardar Información 360°</button>
+          <button type="button" class="action-btn" id="btn-cancel-hs360-info">Cancelar</button>
         </div>
       </div>
     </div>
@@ -2065,46 +2116,56 @@
     </div>
   </div>
 
-  <!-- MODAL: CREAR PUNTO DIRECTO SOBRE PLANO EN PLANTA (IMAGEN O PDF) -->
+  <!-- MODAL: CREAR / EDITAR BOTÓN DIRECTO SOBRE IMAGEN DE PLANTA (ETIQUETA, FOTO, 360° O PDF) -->
   <div class="modal-backdrop" id="modal-direct-plan-point">
-    <div class="luxury-modal" style="max-width:470px;">
+    <div class="luxury-modal" style="max-width:490px;">
       <div style="display:flex;justify-content:space-between;align-items:center;">
         <div>
-          <span class="dropdown-role-badge">PUNTO DIRECTO EN PLANO EN PLANTA</span>
-          <h3 style="font-family:var(--font-display);color:var(--gold-bright);font-size:15.5px;margin-top:4px;">📍 Añadir Punto a Imagen o PDF</h3>
+          <span class="dropdown-role-badge">BOTÓN DIRECTO EN IMAGEN DE PLANTA</span>
+          <h3 id="dpp-modal-heading" style="font-family:var(--font-display);color:var(--gold-bright);font-size:15.5px;margin-top:4px;">📍 Añadir Botón en Planta</h3>
         </div>
         <button class="icon-btn" id="btn-close-dpp-modal">✕</button>
       </div>
       <div class="field-col">
-        <label for="dpp-input-label">Nombre / Etiqueta del Punto:</label>
-        <input type="text" id="dpp-input-label" placeholder="Ej: Detalle Columna C1 / Plano Losa Piso 2" />
+        <label for="dpp-input-label">Nombre / Etiqueta del Botón:</label>
+        <input type="text" id="dpp-input-label" placeholder="Ej: Isla de Cocina / Vista 360° Sala / Detalle Losa" />
       </div>
       <div class="form-grid-2">
         <div class="field-col">
-          <label for="dpp-input-type">Archivo que abrirá al tocar:</label>
+          <label for="dpp-input-type">Tipo de botón en planta:</label>
           <select id="dpp-input-type">
-            <option value="photo">🖼️ Imagen / Detalle (JPG, PNG, WEBP)</option>
+            <option value="label">🏷️ Solo Etiqueta / Información</option>
+            <option value="photo" selected>🖼️ Foto / Imagen (JPG, PNG, WEBP)</option>
+            <option value="tour360">🌐 Imagen 360° (Subir o Elegir)</option>
             <option value="pdf">📄 Plano / Memoria en PDF</option>
           </select>
         </div>
         <div class="field-col">
-          <label for="dpp-input-color">Color del Punto:</label>
+          <label for="dpp-input-color">Color del Botón:</label>
           <input type="color" id="dpp-input-color" value="#38bdf8" style="height:36px;width:100%;border-radius:8px;border:1px solid var(--gold-border);background:transparent;cursor:pointer;" />
         </div>
       </div>
-      <div style="display:flex;flex-direction:column;gap:7px;">
+      <div class="field-col" id="dpp-desc-wrap">
+        <label for="dpp-input-desc">Descripción / Nota (Opcional):</label>
+        <textarea id="dpp-input-desc" rows="3" placeholder="Describe este punto, mueble, ambiente o detalle técnico..." style="width:100%;background:rgba(255,255,255,0.05);border:1px solid var(--gold-border);color:#fff;padding:8px 10px;border-radius:8px;font-size:12px;font-family:inherit;resize:vertical;"></textarea>
+      </div>
+      <div class="field-col" id="dpp-existing-360-wrap" style="display:none;">
+        <label for="dpp-existing-360">Elegir Vista 360° existente (o sube una nueva abajo):</label>
+        <select id="dpp-existing-360"></select>
+      </div>
+      <div id="dpp-file-wrap" style="display:flex;flex-direction:column;gap:7px;">
         <label class="action-btn gold-cta" style="cursor:pointer;grid-column:auto;">
           ⬆️ <span id="dpp-file-lbl">Subir Imagen o PDF</span>
           <input type="file" id="dpp-upload-file" accept="image/*,.pdf,application/pdf" style="display:none;" />
         </label>
         <label class="action-btn" id="dpp-rebar-wrap" style="cursor:pointer;">
-          🔩 <span id="dpp-rebar-lbl">Opcional: 2da Imagen (Con Armadura)</span>
+          🔩 <span id="dpp-rebar-lbl">Opcional: 2da Imagen (Nocturna / Armadura)</span>
           <input type="file" id="dpp-upload-rebar-file" accept="image/*" style="display:none;" />
         </label>
       </div>
       <div id="dpp-coords-lbl" style="font-size:10.5px;color:var(--ink-silver);">Coordenadas en plano: 50%, 50%</div>
       <div style="display:flex;gap:8px;">
-        <button type="button" class="action-btn gold-cta" id="btn-save-dpp-modal" style="flex:1;grid-column:auto;">💾 Guardar Punto en Plano</button>
+        <button type="button" class="action-btn gold-cta" id="btn-save-dpp-modal" style="flex:1;grid-column:auto;">💾 Guardar Botón en Planta</button>
         <button type="button" class="action-btn" id="btn-cancel-dpp-modal">Cancelar</button>
       </div>
     </div>
@@ -2437,9 +2498,13 @@
       </div>
       <button type="button" class="icon-btn" id="btn-pap-close" style="width:24px;height:24px;">✕</button>
     </div>
+    <div class="pap-desc" id="pap-desc" style="display:none;"></div>
     <div style="display:flex;gap:6px;width:100%;">
       <button type="button" class="action-btn gold-cta" id="btn-pap-view" style="grid-column:auto;flex:1;padding:8px 14px;font-size:12px;">
         👁️ Ver
+      </button>
+      <button type="button" class="action-btn" id="btn-pap-edit-direct" data-editor-only style="display:none;padding:8px 10px;font-size:11.5px;" title="Editar botón en planta">
+        ✎
       </button>
       <button type="button" class="action-btn" id="btn-pap-del-direct" data-editor-only style="display:none;padding:8px 10px;font-size:11.5px;color:#f87171;border-color:rgba(239,68,68,0.4);" title="Eliminar punto en plano">
         🗑️

@@ -1,8 +1,20 @@
 {
-  "publishVersion": "1797497490157",
-  "publishedAt": "2026-12-17T08:51:30.157Z",
+  "publishVersion": "1798361795081",
+  "publishedAt": "2026-12-27T08:56:35.081Z",
   "visitsScriptUrl": "https://script.google.com/macros/s/AKfycbz4XDuDUinem9hZzjQrFKxP2dZjrP1VekhQ3lmwHcDwnKuUOkYtPLiWNrWshdSMT6t9/exec",
   "projects": [
+    {
+      "code": "PRJ-009",
+      "projectType": "showroom",
+      "buildingName": "Vivienda fmlia Canaviri",
+      "subtitle": "Ciudad de El alto",
+      "whatsappPhone": "59173080076",
+      "published": true,
+      "requiresCode": true,
+      "accessCodeHash": "59cfa95798b256584e0fa6034f7ebd69652356d3a459274efdfef486b52b8651",
+      "coverUrl": "./media/PRJ-009/proj-cover-1798351602488.jpg",
+      "createdAt": "2026-12-27"
+    },
     {
       "code": "PRJ-008",
       "projectType": "showroom",

@@ -2144,6 +2144,22 @@ body.editing-poly-shape .plan-render-point {
   transform: translate(-50%, -50%) scale(1.1);
 }
 
+.hotspot-360-marker.is-editor-draggable {
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.hotspot-360-marker.is-editor-draggable.dragging,
+.hotspot-360-marker.is-info-pin.is-editor-draggable.dragging:hover {
+  cursor: grabbing;
+  z-index: 60;
+  transition: none;
+  transform: translate(-50%, -50%) scale(1.15);
+  filter: drop-shadow(0 0 14px rgba(245, 215, 127, 0.85));
+}
+
 .hs360-title-above {
   position: absolute;
   bottom: calc(100% + 7px);
@@ -2207,6 +2223,164 @@ body.editing-poly-shape .plan-render-point {
 
 .hotspot-360-marker:hover .hs360-delete-mini {
   opacity: 1;
+}
+
+/* SUBTLE SPHERE-ANCHORED 360° INFO PIN + RESPONSIVE VIEWPORT-CLAMPED DESCRIPTION CARD */
+.hotspot-360-marker.is-info-pin {
+  width: 28px;
+  height: 28px;
+  z-index: 32;
+}
+
+.hotspot-360-marker.is-info-pin:hover {
+  transform: translate(-50%, -50%) scale(1.16);
+  z-index: 44;
+}
+
+.hs360-info-icon {
+  position: relative;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: rgba(8, 10, 16, 0.58);
+  backdrop-filter: blur(8px);
+  border: 1.5px solid color-mix(in srgb, var(--info-color, #f5d77f) 82%, #ffffff);
+  color: var(--info-color, #f5d77f);
+  font-family: Georgia, 'Times New Roman', serif;
+  font-style: italic;
+  font-weight: 700;
+  font-size: 13.5px;
+  line-height: 1;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.55), 0 0 12px color-mix(in srgb, var(--info-color, #f5d77f) 38%, transparent);
+  transition: background 0.2s ease, box-shadow 0.2s ease;
+}
+
+.hotspot-360-marker.is-info-pin:hover .hs360-info-icon,
+.hotspot-360-marker.is-info-pin.active .hs360-info-icon {
+  background: rgba(10, 12, 20, 0.88);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.72), 0 0 18px color-mix(in srgb, var(--info-color, #f5d77f) 62%, transparent);
+}
+
+.hs360-info-pulse {
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  border: 1px solid color-mix(in srgb, var(--info-color, #f5d77f) 55%, transparent);
+  animation: hs360InfoPulse 2.8s ease-out infinite;
+  pointer-events: none;
+}
+
+@keyframes hs360InfoPulse {
+  0% { transform: scale(0.92); opacity: 0.75; }
+  70% { transform: scale(1.42); opacity: 0; }
+  100% { transform: scale(1.42); opacity: 0; }
+}
+
+@media (pointer: coarse), (max-width: 900px) {
+  .hotspot-360-marker.is-info-pin {
+    width: 32px;
+    height: 32px;
+  }
+  .hs360-info-icon {
+    width: 30px;
+    height: 30px;
+    font-size: 15px;
+  }
+}
+
+.tour360-info-card {
+  position: fixed;
+  z-index: 120;
+  width: clamp(230px, 78vw, 355px);
+  max-width: calc(100vw - 24px);
+  max-height: min(42vh, 300px);
+  background: rgba(9, 11, 17, 0.93);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(212, 175, 55, 0.55);
+  border-radius: 14px;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  box-shadow: 0 18px 46px rgba(0, 0, 0, 0.82), 0 0 24px rgba(212, 175, 55, 0.14);
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(6px) scale(0.97);
+  transition: opacity 0.18s ease, transform 0.2s var(--ease-luxury);
+}
+
+.hotspot-360-marker.is-info-pin:hover .hs360-edit-mini,
+.hotspot-360-marker.is-info-pin.active .hs360-edit-mini,
+.hotspot-360-marker.is-info-pin:hover .hs360-delete-mini,
+.hotspot-360-marker.is-info-pin.active .hs360-delete-mini {
+  opacity: 1;
+}
+
+.hotspot-360-marker.is-info-pin .hs360-edit-mini {
+  top: -14px;
+  left: -14px;
+}
+
+.hotspot-360-marker.is-info-pin .hs360-delete-mini {
+  top: -14px;
+  right: -14px;
+}
+
+#view-tour360.active .tour360-info-card.open {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0) scale(1);
+}
+
+.t360-info-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  border-bottom: 1px solid rgba(212, 175, 55, 0.22);
+  padding-bottom: 7px;
+  flex-shrink: 0;
+}
+
+.t360-info-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.t360-info-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--gold-bright);
+  box-shadow: 0 0 8px var(--gold-bright);
+  flex-shrink: 0;
+}
+
+#t360-info-title {
+  font-family: var(--font-sans);
+  font-size: clamp(15px, 0.5vw + 13.5px, 17.5px);
+  font-weight: 700;
+  color: #f8fafc;
+  line-height: 1.3;
+  word-break: break-word;
+}
+
+.t360-info-desc {
+  font-family: var(--font-sans);
+  font-size: clamp(13.5px, 0.45vw + 12.5px, 15.5px);
+  font-weight: 400;
+  color: #e2e8f0;
+  line-height: 1.52;
+  min-height: 0;
+  overflow-y: auto;
+  white-space: pre-wrap;
+  word-break: break-word;
+  padding-right: 2px;
 }
 
 .room-thumb-strip {
@@ -3721,6 +3895,29 @@ body.has-exterior-360-btn .main-project-logo-wrap.pos-above-exterior {
   border: 2px solid #ffffff;
   box-shadow: 0 0 10px var(--pt-color, #d4af37);
   flex-shrink: 0;
+}
+
+.plan-render-point.is-label {
+  border-style: solid;
+}
+
+.plan-render-point.is-360 {
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.78), 0 0 16px color-mix(in srgb, var(--pt-color, #d4af37) 55%, transparent);
+}
+
+.pap-desc {
+  width: 100%;
+  font-size: clamp(12.5px, 1.2vw, 14px);
+  line-height: 1.48;
+  color: #e2e8f0;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(212, 175, 55, 0.22);
+  border-radius: 8px;
+  padding: 8px 10px;
+  max-height: 36vh;
+  overflow-y: auto;
+  white-space: pre-wrap;
+  word-break: break-word;
 }
 
 .plan-point-place-banner {

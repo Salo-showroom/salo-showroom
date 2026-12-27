@@ -1,0 +1,1707 @@
+{
+  "project": {
+    "code": "PRJ-009",
+    "projectType": "showroom",
+    "requiresCode": true,
+    "shortName": "SALO SHOWROOM",
+    "buildingName": "Vivienda fmlia Canaviri",
+    "fullTitle": "SALO SHOWROOM · Vivienda fmlia Canaviri",
+    "subtitle": "Ciudad de El alto",
+    "logoUrl": null,
+    "logoMediaKey": null,
+    "showLogo": false,
+    "logoSizePx": 48,
+    "logoOpacity": 100,
+    "logoPosition": "pos-above-exterior",
+    "whatsappPhone": "59173080076",
+    "whatsappCustomUrl": "",
+    "whatsappMessage": "Hola, deseo recibir información sobre el proyecto."
+  },
+  "intro": {
+    "enabled": true,
+    "defaultVideo": "https://noisy-bread-2236.salazarlopezalcidesmario.workers.dev/Salo-showroom/salo-showroom/releases/download/media-PRJ-009/intro-video-1798355149108.mp4",
+    "mediaKey": null,
+    "customName": "Video drone.mp4"
+  },
+  "unitsConfig": {
+    "showTab": true,
+    "displayMode": "departments"
+  },
+  "finishesConfig": {
+    "showTab": true
+  },
+  "model3dConfig": {
+    "showTab": true
+  },
+  "avance": {
+    "percent": 68,
+    "delivery": "Diciembre 2026",
+    "stage": "Terminaciones & Fachada"
+  },
+  "activeView": "masterplan",
+  "isNightMode": false,
+  "is2DPlanMode": false,
+  "showAvailability": true,
+  "exteriorAngleIndex": 0,
+  "exteriorAngles": [
+    {
+      "id": "angle-0",
+      "angleDeg": 0,
+      "label": "Fachada Principal",
+      "photo": "./media/PRJ-009/proj-cover-1798351602488.jpg",
+      "nightPhoto": null,
+      "mediaKey": null,
+      "nightMediaKey": null
+    }
+  ],
+  "activeLevelId": "facade",
+  "activeTour360LevelId": null,
+  "selectedUnitId": "u-ext-p9",
+  "zoom": 1,
+  "pan": {
+    "x": 0,
+    "y": 0
+  },
+  "isPlacingDirectPlanPoint": false,
+  "isPlacingInfo360": false,
+  "planPoints": [
+    {
+      "id": "dp-1798359708750-ewjq",
+      "levelId": "floor-custom-1798359139300",
+      "is2DPlan": false,
+      "label": "Ir",
+      "description": "",
+      "actionType": "tour360",
+      "color": "#38bdf8",
+      "coords": {
+        "x": 61.42,
+        "y": 59.53
+      },
+      "fileUrl": null,
+      "fileMediaKey": null,
+      "rebarUrl": null,
+      "rebarMediaKey": null,
+      "targetRoom360Id": "room-plan-1798359704092-4xf"
+    },
+    {
+      "id": "dp-1798359756782-rahc",
+      "levelId": "floor-custom-1798359139300",
+      "is2DPlan": false,
+      "label": "Ir",
+      "description": "",
+      "actionType": "tour360",
+      "color": "#38bdf8",
+      "coords": {
+        "x": 33.29,
+        "y": 60.02
+      },
+      "fileUrl": null,
+      "fileMediaKey": null,
+      "rebarUrl": null,
+      "rebarMediaKey": null,
+      "targetRoom360Id": "room-plan-1798359755152-cj0"
+    },
+    {
+      "id": "dp-1798359950374-qxt7",
+      "levelId": "floor-custom-1798359139300",
+      "is2DPlan": false,
+      "label": "Baño Damas",
+      "description": "",
+      "actionType": "tour360",
+      "color": "#38bdf8",
+      "coords": {
+        "x": 32.1,
+        "y": 25.77
+      },
+      "fileUrl": null,
+      "fileMediaKey": null,
+      "rebarUrl": null,
+      "rebarMediaKey": null,
+      "targetRoom360Id": "room-plan-1798359946395-et4"
+    },
+    {
+      "id": "dp-1798359976998-l8u4",
+      "levelId": "floor-custom-1798359139300",
+      "is2DPlan": false,
+      "label": "Baño Varones",
+      "description": "",
+      "actionType": "tour360",
+      "color": "#38bdf8",
+      "coords": {
+        "x": 64.79,
+        "y": 25.77
+      },
+      "fileUrl": null,
+      "fileMediaKey": null,
+      "rebarUrl": null,
+      "rebarMediaKey": null,
+      "targetRoom360Id": "room-plan-1798359975846-bdr"
+    },
+    {
+      "id": "dp-1798360408080-didh",
+      "levelId": "floor-custom-1798359139300",
+      "is2DPlan": false,
+      "label": "Deposito",
+      "description": "",
+      "actionType": "tour360",
+      "color": "#38bdf8",
+      "coords": {
+        "x": 4.89,
+        "y": 23.33
+      },
+      "fileUrl": null,
+      "fileMediaKey": null,
+      "rebarUrl": null,
+      "rebarMediaKey": null,
+      "targetRoom360Id": "room-plan-1798360406986-w4e"
+    },
+    {
+      "id": "dp-1798360422704-uxhd",
+      "levelId": "floor-custom-1798359139300",
+      "is2DPlan": false,
+      "label": "Cocina",
+      "description": "",
+      "actionType": "tour360",
+      "color": "#38bdf8",
+      "coords": {
+        "x": 88.54,
+        "y": 22.68
+      },
+      "fileUrl": null,
+      "fileMediaKey": null,
+      "rebarUrl": null,
+      "rebarMediaKey": null,
+      "targetRoom360Id": "room-plan-1798360421808-mwv"
+    },
+    {
+      "id": "dp-1798361050179-qzn5",
+      "levelId": "floor-custom-1798359229620",
+      "is2DPlan": false,
+      "label": "Area de juegos",
+      "description": "",
+      "actionType": "tour360",
+      "color": "#38bdf8",
+      "coords": {
+        "x": 77.6,
+        "y": 45.37
+      },
+      "fileUrl": null,
+      "fileMediaKey": null,
+      "rebarUrl": null,
+      "rebarMediaKey": null,
+      "targetRoom360Id": "room-plan-1798361047627-ydb"
+    },
+    {
+      "id": "dp-1798361085970-qrxb",
+      "levelId": "floor-custom-1798359229620",
+      "is2DPlan": false,
+      "label": "Sala comedor",
+      "description": "",
+      "actionType": "tour360",
+      "color": "#38bdf8",
+      "coords": {
+        "x": 31.53,
+        "y": 59.57
+      },
+      "fileUrl": null,
+      "fileMediaKey": null,
+      "rebarUrl": null,
+      "rebarMediaKey": null,
+      "targetRoom360Id": "room-plan-1798361085201-qjg"
+    },
+    {
+      "id": "dp-1798361109890-7sji",
+      "levelId": "floor-custom-1798359229620",
+      "is2DPlan": false,
+      "label": "Parrillero",
+      "description": "",
+      "actionType": "tour360",
+      "color": "#38bdf8",
+      "coords": {
+        "x": 19.91,
+        "y": 26.37
+      },
+      "fileUrl": null,
+      "fileMediaKey": null,
+      "rebarUrl": null,
+      "rebarMediaKey": null,
+      "targetRoom360Id": "room-plan-1798361108702-huf"
+    }
+  ],
+  "editingInfo360Index": null,
+  "visibleFields": {
+    "availability": true,
+    "name": true,
+    "area": true,
+    "rooms": true,
+    "baths": true,
+    "kitchen": true,
+    "price": true,
+    "pinButton": true,
+    "columns": true,
+    "beams": true,
+    "slabs2Way": true,
+    "solidSlabs": true,
+    "dropPanelSlabs": true
+  },
+  "visibleFieldsByLevel": {
+    "floor-custom-1798351744518": {
+      "availability": true,
+      "name": true,
+      "area": false,
+      "rooms": false,
+      "baths": false,
+      "kitchen": false,
+      "price": false,
+      "pinButton": false,
+      "columns": true,
+      "beams": true,
+      "slabs2Way": true,
+      "solidSlabs": true,
+      "dropPanelSlabs": true
+    }
+  },
+  "imageAdjustments": {
+    "facade": {
+      "fit": "cover",
+      "scale": 72,
+      "x": 0,
+      "y": 5
+    },
+    "masterplan": {
+      "fit": "cover",
+      "scale": 100,
+      "x": 0,
+      "y": 0
+    },
+    "floor-9": {
+      "fit": "contain",
+      "scale": 100,
+      "x": 0,
+      "y": 0
+    },
+    "floor-20": {
+      "fit": "contain",
+      "scale": 100,
+      "x": 0,
+      "y": 0
+    },
+    "floor-35": {
+      "fit": "contain",
+      "scale": 100,
+      "x": 0,
+      "y": 0
+    },
+    "floor-azotea": {
+      "fit": "contain",
+      "scale": 100,
+      "x": 0,
+      "y": 0
+    },
+    "floor-custom-1798351744518": {
+      "fit": "contain",
+      "scale": 100,
+      "x": 0,
+      "y": 0
+    },
+    "floor-custom-1798358990683": {
+      "fit": "contain",
+      "scale": 100,
+      "x": 0,
+      "y": 0
+    },
+    "floor-custom-1798359139300": {
+      "fit": "contain",
+      "scale": 100,
+      "x": 0,
+      "y": 8
+    },
+    "floor-custom-1798359159020": {
+      "fit": "contain",
+      "scale": 85,
+      "x": 0,
+      "y": 7
+    },
+    "floor-custom-1798359198852": {
+      "fit": "contain",
+      "scale": 85,
+      "x": 0,
+      "y": 7
+    },
+    "floor-custom-1798359229620": {
+      "fit": "contain",
+      "scale": 88,
+      "x": 0,
+      "y": 7
+    },
+    "floor-custom-1798359273436": {
+      "fit": "contain",
+      "scale": 87,
+      "x": 0,
+      "y": 3
+    }
+  },
+  "transitions": {
+    "globalEnabled": true,
+    "slots": [
+      {
+        "id": "floor_to_floor",
+        "fromLevelId": "facade",
+        "toLevelId": "facade",
+        "label": "Exterior Principal → Exterior Principal",
+        "enabled": true,
+        "transitionType": "video",
+        "defaultVideo": "https://noisy-bread-2236.salazarlopezalcidesmario.workers.dev/Salo-showroom/salo-showroom/releases/download/media-PRJ-009/trans-floor_to_floor-1798355091563.mp4",
+        "mediaKey": null,
+        "customName": "Video drone.mp4",
+        "img1Url": null,
+        "img1Key": null,
+        "img2Url": null,
+        "img2Key": null
+      },
+      {
+        "id": "to_tour360",
+        "fromLevelId": "any",
+        "toLevelId": "tour360",
+        "label": "Ingreso a Recorrido 360°",
+        "enabled": false,
+        "transitionType": "video",
+        "defaultVideo": "./sample-assets/transition-planta3d.mp4",
+        "mediaKey": null,
+        "customName": null,
+        "img1Url": null,
+        "img1Key": null,
+        "img2Url": null,
+        "img2Key": null
+      },
+      {
+        "id": "to_model3d",
+        "fromLevelId": "any",
+        "toLevelId": "model3d",
+        "label": "Ingreso a Maqueta 3D",
+        "enabled": false,
+        "transitionType": "video",
+        "defaultVideo": "./sample-assets/transition-fly.mp4",
+        "mediaKey": null,
+        "customName": null,
+        "img1Url": null,
+        "img1Key": null,
+        "img2Url": null,
+        "img2Key": null
+      },
+      {
+        "id": "trans-ext-to-floor-custom-1798351744518",
+        "fromLevelId": "facade",
+        "toLevelId": "floor-custom-1798351744518",
+        "label": "Exterior Principal → PLANTA BAJA",
+        "enabled": false,
+        "transitionType": "none",
+        "defaultVideo": "./sample-assets/transition-floors.mp4",
+        "mediaKey": null,
+        "customName": null,
+        "img1Url": null,
+        "img1Key": null,
+        "img2Url": null,
+        "img2Key": null
+      },
+      {
+        "id": "trans-ext-to-floor-custom-1798358990683",
+        "fromLevelId": "facade",
+        "toLevelId": "floor-custom-1798358990683",
+        "label": "Exterior Principal → NIVEL 2",
+        "enabled": false,
+        "transitionType": "none",
+        "defaultVideo": "./sample-assets/transition-floors.mp4",
+        "mediaKey": null,
+        "customName": null,
+        "img1Url": null,
+        "img1Key": null,
+        "img2Url": null,
+        "img2Key": null
+      },
+      {
+        "id": "trans-ext-to-floor-custom-1798359139300",
+        "fromLevelId": "facade",
+        "toLevelId": "floor-custom-1798359139300",
+        "label": "Exterior Principal → NIVEL 3",
+        "enabled": false,
+        "transitionType": "none",
+        "defaultVideo": "./sample-assets/transition-floors.mp4",
+        "mediaKey": null,
+        "customName": null,
+        "img1Url": null,
+        "img1Key": null,
+        "img2Url": null,
+        "img2Key": null
+      },
+      {
+        "id": "trans-ext-to-floor-custom-1798359159020",
+        "fromLevelId": "facade",
+        "toLevelId": "floor-custom-1798359159020",
+        "label": "Exterior Principal → NIVEL 4",
+        "enabled": false,
+        "transitionType": "none",
+        "defaultVideo": "./sample-assets/transition-floors.mp4",
+        "mediaKey": null,
+        "customName": null,
+        "img1Url": null,
+        "img1Key": null,
+        "img2Url": null,
+        "img2Key": null
+      },
+      {
+        "id": "trans-ext-to-floor-custom-1798359198852",
+        "fromLevelId": "facade",
+        "toLevelId": "floor-custom-1798359198852",
+        "label": "Exterior Principal → NIVEL 5",
+        "enabled": false,
+        "transitionType": "none",
+        "defaultVideo": "./sample-assets/transition-floors.mp4",
+        "mediaKey": null,
+        "customName": null,
+        "img1Url": null,
+        "img1Key": null,
+        "img2Url": null,
+        "img2Key": null
+      },
+      {
+        "id": "trans-ext-to-floor-custom-1798359229620",
+        "fromLevelId": "facade",
+        "toLevelId": "floor-custom-1798359229620",
+        "label": "Exterior Principal → NIVEL 6",
+        "enabled": false,
+        "transitionType": "none",
+        "defaultVideo": "./sample-assets/transition-floors.mp4",
+        "mediaKey": null,
+        "customName": null,
+        "img1Url": null,
+        "img1Key": null,
+        "img2Url": null,
+        "img2Key": null
+      },
+      {
+        "id": "trans-ext-to-floor-custom-1798359273436",
+        "fromLevelId": "facade",
+        "toLevelId": "floor-custom-1798359273436",
+        "label": "Exterior Principal → NIVEL 7",
+        "enabled": false,
+        "transitionType": "none",
+        "defaultVideo": "./sample-assets/transition-floors.mp4",
+        "mediaKey": null,
+        "customName": null,
+        "img1Url": null,
+        "img1Key": null,
+        "img2Url": null,
+        "img2Key": null
+      }
+    ]
+  },
+  "cameras3D": [
+    {
+      "id": "cam-aerial",
+      "name": "Vista Torre",
+      "floorNum": 0,
+      "camPos": [
+        19,
+        15,
+        21
+      ],
+      "lookAt": [
+        0,
+        5.5,
+        0
+      ]
+    },
+    {
+      "id": "cam-living",
+      "name": "Living PB",
+      "floorNum": 1,
+      "camPos": [
+        -3.2,
+        2.2,
+        2.2
+      ],
+      "lookAt": [
+        -3.2,
+        1.2,
+        -2.5
+      ]
+    },
+    {
+      "id": "cam-kitchen",
+      "name": "Cocina",
+      "floorNum": 1,
+      "camPos": [
+        2.8,
+        2.2,
+        2.2
+      ],
+      "lookAt": [
+        2.4,
+        1.2,
+        -2
+      ]
+    },
+    {
+      "id": "cam-floor2",
+      "name": "Piso 2°",
+      "floorNum": 2,
+      "camPos": [
+        10,
+        9.8,
+        11
+      ],
+      "lookAt": [
+        0,
+        3.4,
+        -1
+      ]
+    },
+    {
+      "id": "cam-floor3",
+      "name": "Piso 3°",
+      "floorNum": 3,
+      "camPos": [
+        10,
+        13,
+        11
+      ],
+      "lookAt": [
+        0,
+        6.8,
+        -1
+      ]
+    },
+    {
+      "id": "cam-penthouse",
+      "name": "Penthouse",
+      "floorNum": 4,
+      "camPos": [
+        10,
+        16.5,
+        11
+      ],
+      "lookAt": [
+        0,
+        10.2,
+        -1
+      ]
+    }
+  ],
+  "floors3D": [
+    {
+      "id": "f3d-0",
+      "num": 0,
+      "name": "Edificio Completo",
+      "badge": "Todos",
+      "heightCut": 16.5,
+      "camPos": [
+        19,
+        15,
+        21
+      ],
+      "lookAt": [
+        0,
+        5.5,
+        0
+      ]
+    },
+    {
+      "id": "f3d-4",
+      "num": 4,
+      "name": "Piso 4° · Penthouse",
+      "badge": "Nivel 4",
+      "heightCut": 13.8,
+      "camPos": [
+        10,
+        16.5,
+        11
+      ],
+      "lookAt": [
+        0,
+        10.2,
+        -1
+      ]
+    },
+    {
+      "id": "f3d-3",
+      "num": 3,
+      "name": "Piso 3° · Suites",
+      "badge": "Nivel 3",
+      "heightCut": 10.1,
+      "camPos": [
+        10,
+        13,
+        11
+      ],
+      "lookAt": [
+        0,
+        6.8,
+        -1
+      ]
+    },
+    {
+      "id": "f3d-2",
+      "num": 2,
+      "name": "Piso 2° · Tipo",
+      "badge": "Nivel 2",
+      "heightCut": 6.7,
+      "camPos": [
+        10,
+        9.8,
+        11
+      ],
+      "lookAt": [
+        0,
+        3.4,
+        -1
+      ]
+    },
+    {
+      "id": "f3d-1",
+      "num": 1,
+      "name": "Piso 1° · Planta Baja",
+      "badge": "Nivel 1",
+      "heightCut": 3.3,
+      "camPos": [
+        11,
+        7.2,
+        13
+      ],
+      "lookAt": [
+        0,
+        0.8,
+        0
+      ]
+    }
+  ],
+  "levels": [
+    {
+      "id": "facade",
+      "name": "Exterior Principal",
+      "badge": "Exterior",
+      "floorNum": 0,
+      "dayPhoto": "./media/PRJ-009/proj-cover-1798351602488.jpg",
+      "nightPhoto": null,
+      "plan2DPhoto": "./sample-assets/masterplan-render.jpg",
+      "dayMediaKey": null,
+      "nightMediaKey": null,
+      "hasTour360": true,
+      "transitionType": "none",
+      "transitionVideo": null,
+      "transitionMediaKey": null,
+      "transImg1": null,
+      "transImg1Key": null,
+      "transImg2": null,
+      "transImg2Key": null,
+      "plan2DMediaKey": null
+    },
+    {
+      "id": "floor-custom-1798351744518",
+      "name": "PLANTA BAJA",
+      "badge": "PB",
+      "floorNum": 1,
+      "dayPhoto": "https://noisy-bread-2236.salazarlopezalcidesmario.workers.dev/Salo-showroom/salo-showroom/releases/download/media-PRJ-009/quick-mp-floor-custom-1798351744518-da_b065c841.jpg",
+      "nightPhoto": null,
+      "plan2DPhoto": "./sample-assets/floor-piso9-plan.webp",
+      "plan2DMediaKey": null,
+      "dayMediaKey": null,
+      "nightMediaKey": null,
+      "hasTour360": false,
+      "transitionType": "none",
+      "transitionMediaKey": null,
+      "transitionVideoName": null,
+      "transImg1": null,
+      "transImg1Key": null,
+      "transImg2": null,
+      "transImg2Key": null,
+      "transitionVideo": null
+    },
+    {
+      "id": "floor-custom-1798358990683",
+      "name": "NIVEL 2",
+      "badge": "NIVEL 2",
+      "floorNum": 2,
+      "dayPhoto": "./media/PRJ-009/floor-plan-photo-1798358985511.jpg",
+      "nightPhoto": null,
+      "plan2DPhoto": "./sample-assets/floor-piso9-plan.webp",
+      "plan2DMediaKey": null,
+      "dayMediaKey": null,
+      "nightMediaKey": null,
+      "hasTour360": false,
+      "transitionType": "none",
+      "transitionMediaKey": null,
+      "transitionVideoName": null,
+      "transImg1": null,
+      "transImg1Key": null,
+      "transImg2": null,
+      "transImg2Key": null,
+      "transitionVideo": null
+    },
+    {
+      "id": "floor-custom-1798359139300",
+      "name": "NIVEL 3",
+      "badge": "NIVEL 3",
+      "floorNum": 3,
+      "dayPhoto": "https://noisy-bread-2236.salazarlopezalcidesmario.workers.dev/Salo-showroom/salo-showroom/releases/download/media-PRJ-009/floor-plan-photo-1798359136375.jpg",
+      "nightPhoto": null,
+      "plan2DPhoto": "./sample-assets/floor-piso9-plan.webp",
+      "plan2DMediaKey": null,
+      "dayMediaKey": null,
+      "nightMediaKey": null,
+      "hasTour360": false,
+      "transitionType": "none",
+      "transitionMediaKey": null,
+      "transitionVideoName": null,
+      "transImg1": null,
+      "transImg1Key": null,
+      "transImg2": null,
+      "transImg2Key": null,
+      "transitionVideo": null
+    },
+    {
+      "id": "floor-custom-1798359159020",
+      "name": "NIVEL 4",
+      "badge": "NIVEL 4",
+      "floorNum": 4,
+      "dayPhoto": "https://noisy-bread-2236.salazarlopezalcidesmario.workers.dev/Salo-showroom/salo-showroom/releases/download/media-PRJ-009/floor-plan-photo-1798359155113.jpg",
+      "nightPhoto": null,
+      "plan2DPhoto": "./sample-assets/floor-piso9-plan.webp",
+      "plan2DMediaKey": null,
+      "dayMediaKey": null,
+      "nightMediaKey": null,
+      "hasTour360": false,
+      "transitionType": "none",
+      "transitionMediaKey": null,
+      "transitionVideoName": null,
+      "transImg1": null,
+      "transImg1Key": null,
+      "transImg2": null,
+      "transImg2Key": null,
+      "transitionVideo": null
+    },
+    {
+      "id": "floor-custom-1798359198852",
+      "name": "NIVEL 5",
+      "badge": "NIVEL 5",
+      "floorNum": 5,
+      "dayPhoto": "https://noisy-bread-2236.salazarlopezalcidesmario.workers.dev/Salo-showroom/salo-showroom/releases/download/media-PRJ-009/floor-plan-photo-1798359194976.jpg",
+      "nightPhoto": null,
+      "plan2DPhoto": "./sample-assets/floor-piso9-plan.webp",
+      "plan2DMediaKey": null,
+      "dayMediaKey": null,
+      "nightMediaKey": null,
+      "hasTour360": false,
+      "transitionType": "none",
+      "transitionMediaKey": null,
+      "transitionVideoName": null,
+      "transImg1": null,
+      "transImg1Key": null,
+      "transImg2": null,
+      "transImg2Key": null,
+      "transitionVideo": null
+    },
+    {
+      "id": "floor-custom-1798359229620",
+      "name": "NIVEL 6",
+      "badge": "NIVEL 6",
+      "floorNum": 6,
+      "dayPhoto": "./media/PRJ-009/floor-plan-photo-1798359225135.jpg",
+      "nightPhoto": null,
+      "plan2DPhoto": "./sample-assets/floor-piso9-plan.webp",
+      "plan2DMediaKey": null,
+      "dayMediaKey": null,
+      "nightMediaKey": null,
+      "hasTour360": true,
+      "transitionType": "none",
+      "transitionMediaKey": null,
+      "transitionVideoName": null,
+      "transImg1": null,
+      "transImg1Key": null,
+      "transImg2": null,
+      "transImg2Key": null,
+      "transitionVideo": null
+    },
+    {
+      "id": "floor-custom-1798359273436",
+      "name": "NIVEL 7",
+      "badge": "NIVEL 7",
+      "floorNum": 7,
+      "dayPhoto": "https://noisy-bread-2236.salazarlopezalcidesmario.workers.dev/Salo-showroom/salo-showroom/releases/download/media-PRJ-009/floor-plan-photo-1798359269383.jpg",
+      "nightPhoto": null,
+      "plan2DPhoto": "./sample-assets/floor-piso9-plan.webp",
+      "plan2DMediaKey": null,
+      "dayMediaKey": null,
+      "nightMediaKey": null,
+      "hasTour360": false,
+      "transitionType": "none",
+      "transitionMediaKey": null,
+      "transitionVideoName": null,
+      "transImg1": null,
+      "transImg1Key": null,
+      "transImg2": null,
+      "transImg2Key": null,
+      "transitionVideo": null
+    }
+  ],
+  "units": [
+    {
+      "id": "u-poly-1798355484755",
+      "code": "Planta baja",
+      "buttonText": "Planta baja",
+      "type": "Ambiente / Unidad",
+      "levelId": "facade",
+      "targetLevelId": "floor-custom-1798351744518",
+      "transitionVideo": "auto",
+      "floorNum": 1,
+      "floorLabel": "Exterior Principal",
+      "area": 150,
+      "beds": 3,
+      "baths": 2,
+      "kitchens": 1,
+      "columns": 0,
+      "beams": 0,
+      "slabs2Way": 0,
+      "solidSlabs": 0,
+      "dropPanelSlabs": 0,
+      "price": 165000,
+      "orientation": "Vista",
+      "status": "available",
+      "showAvailability": false,
+      "defaultRoom360": "living",
+      "customLines": [],
+      "customButtons": [],
+      "center": {
+        "x": 47.8,
+        "y": 82.53
+      },
+      "polygon": [
+        {
+          "x": 27.26,
+          "y": 74.79
+        },
+        {
+          "x": 68.33,
+          "y": 74.79
+        },
+        {
+          "x": 68.33,
+          "y": 90.26
+        },
+        {
+          "x": 27.26,
+          "y": 90.26
+        }
+      ]
+    },
+    {
+      "id": "u-poly-1798359028235",
+      "code": "NIVEL 2",
+      "buttonText": "NIVEL 2",
+      "type": "Ambiente / Unidad",
+      "levelId": "facade",
+      "targetLevelId": "floor-custom-1798358990683",
+      "transitionVideo": "auto",
+      "floorNum": 1,
+      "floorLabel": "Exterior Principal",
+      "area": 150,
+      "beds": 3,
+      "baths": 2,
+      "kitchens": 1,
+      "columns": 0,
+      "beams": 0,
+      "slabs2Way": 0,
+      "solidSlabs": 0,
+      "dropPanelSlabs": 0,
+      "price": 165000,
+      "orientation": "Vista",
+      "status": "available",
+      "showAvailability": false,
+      "defaultRoom360": "living",
+      "customLines": [],
+      "customButtons": [],
+      "center": {
+        "x": 48.83,
+        "y": 66.23
+      },
+      "polygon": [
+        {
+          "x": 28.8,
+          "y": 59.13
+        },
+        {
+          "x": 68.85,
+          "y": 59.13
+        },
+        {
+          "x": 68.85,
+          "y": 73.33
+        },
+        {
+          "x": 28.8,
+          "y": 73.33
+        }
+      ]
+    },
+    {
+      "id": "u-poly-1798359400597",
+      "code": "NIVEL 3",
+      "buttonText": "NIVEL 3",
+      "type": "Ambiente / Unidad",
+      "levelId": "facade",
+      "targetLevelId": "floor-custom-1798359139300",
+      "transitionVideo": "auto",
+      "floorNum": 1,
+      "floorLabel": "Exterior Principal",
+      "area": 150,
+      "beds": 3,
+      "baths": 2,
+      "kitchens": 1,
+      "columns": 0,
+      "beams": 0,
+      "slabs2Way": 0,
+      "solidSlabs": 0,
+      "dropPanelSlabs": 0,
+      "price": 165000,
+      "orientation": "Vista",
+      "status": "available",
+      "showAvailability": false,
+      "defaultRoom360": "living",
+      "customLines": [],
+      "customButtons": [],
+      "center": {
+        "x": 48.62,
+        "y": 50.57
+      },
+      "polygon": [
+        {
+          "x": 28.9,
+          "y": 42.92
+        },
+        {
+          "x": 68.33,
+          "y": 42.92
+        },
+        {
+          "x": 68.33,
+          "y": 58.22
+        },
+        {
+          "x": 28.9,
+          "y": 58.22
+        }
+      ]
+    },
+    {
+      "id": "u-poly-1798359562445",
+      "code": "NIVEL 4",
+      "buttonText": "NIVEL 4",
+      "type": "Ambiente / Unidad",
+      "levelId": "facade",
+      "targetLevelId": "floor-custom-1798359159020",
+      "transitionVideo": "auto",
+      "floorNum": 1,
+      "floorLabel": "Exterior Principal",
+      "area": 150,
+      "beds": 3,
+      "baths": 2,
+      "kitchens": 1,
+      "columns": 0,
+      "beams": 0,
+      "slabs2Way": 0,
+      "solidSlabs": 0,
+      "dropPanelSlabs": 0,
+      "price": 165000,
+      "orientation": "Vista",
+      "status": "available",
+      "showAvailability": false,
+      "defaultRoom360": "living",
+      "customLines": [],
+      "customButtons": [],
+      "center": {
+        "x": 48.77,
+        "y": 39.19
+      },
+      "polygon": [
+        {
+          "x": 29.21,
+          "y": 34.18
+        },
+        {
+          "x": 68.33,
+          "y": 34.18
+        },
+        {
+          "x": 68.33,
+          "y": 44.19
+        },
+        {
+          "x": 29.21,
+          "y": 44.19
+        }
+      ]
+    },
+    {
+      "id": "u-poly-1798359606453",
+      "code": "NIVEL 5",
+      "buttonText": "NIVEL 5",
+      "type": "Ambiente / Unidad",
+      "levelId": "facade",
+      "targetLevelId": "floor-custom-1798359198852",
+      "transitionVideo": "auto",
+      "floorNum": 1,
+      "floorLabel": "Exterior Principal",
+      "area": 150,
+      "beds": 3,
+      "baths": 2,
+      "kitchens": 1,
+      "columns": 0,
+      "beams": 0,
+      "slabs2Way": 0,
+      "solidSlabs": 0,
+      "dropPanelSlabs": 0,
+      "price": 165000,
+      "orientation": "Vista",
+      "status": "available",
+      "showAvailability": false,
+      "defaultRoom360": "living",
+      "customLines": [],
+      "customButtons": [],
+      "center": {
+        "x": 49.28,
+        "y": 31.36
+      },
+      "polygon": [
+        {
+          "x": 29.41,
+          "y": 26.9
+        },
+        {
+          "x": 69.15,
+          "y": 26.9
+        },
+        {
+          "x": 69.15,
+          "y": 35.82
+        },
+        {
+          "x": 29.41,
+          "y": 35.82
+        }
+      ]
+    },
+    {
+      "id": "u-poly-1798359635141",
+      "code": "NIVEL 6",
+      "buttonText": "NIVEL 6",
+      "type": "Ambiente / Unidad",
+      "levelId": "facade",
+      "targetLevelId": "floor-custom-1798359229620",
+      "transitionVideo": "auto",
+      "floorNum": 1,
+      "floorLabel": "Exterior Principal",
+      "area": 150,
+      "beds": 3,
+      "baths": 2,
+      "kitchens": 1,
+      "columns": 0,
+      "beams": 0,
+      "slabs2Way": 0,
+      "solidSlabs": 0,
+      "dropPanelSlabs": 0,
+      "price": 165000,
+      "orientation": "Vista",
+      "status": "available",
+      "showAvailability": false,
+      "defaultRoom360": "living",
+      "customLines": [],
+      "customButtons": [],
+      "center": {
+        "x": 45.13,
+        "y": 23.42
+      },
+      "polygon": [
+        {
+          "x": 29.62,
+          "y": 19.43
+        },
+        {
+          "x": 61.06,
+          "y": 19.43
+        },
+        {
+          "x": 61.3,
+          "y": 27
+        },
+        {
+          "x": 29.6,
+          "y": 27.8
+        }
+      ]
+    },
+    {
+      "id": "u-poly-1798359667181",
+      "code": "NIVEL 7",
+      "buttonText": "NIVEL 7",
+      "type": "Ambiente / Unidad",
+      "levelId": "facade",
+      "targetLevelId": "floor-custom-1798359273436",
+      "transitionVideo": "auto",
+      "floorNum": 1,
+      "floorLabel": "Exterior Principal",
+      "area": 150,
+      "beds": 3,
+      "baths": 2,
+      "kitchens": 1,
+      "columns": 0,
+      "beams": 0,
+      "slabs2Way": 0,
+      "solidSlabs": 0,
+      "dropPanelSlabs": 0,
+      "price": 165000,
+      "orientation": "Vista",
+      "status": "available",
+      "showAvailability": false,
+      "defaultRoom360": "living",
+      "customLines": [],
+      "customButtons": [],
+      "center": {
+        "x": 46.16,
+        "y": 15.44
+      },
+      "polygon": [
+        {
+          "x": 31.36,
+          "y": 11.71
+        },
+        {
+          "x": 60.96,
+          "y": 11.71
+        },
+        {
+          "x": 60.96,
+          "y": 19.17
+        },
+        {
+          "x": 31.36,
+          "y": 19.17
+        }
+      ]
+    }
+  ],
+  "renderedViewsGallery": [
+    {
+      "id": "rv-1",
+      "title": "Rooftop & Piscina Climatizada",
+      "url": "./sample-assets/render-amenities.jpg",
+      "mediaKey": null,
+      "nightUrl": null,
+      "nightMediaKey": null
+    },
+    {
+      "id": "rv-2",
+      "title": "Planta 3D Amoblada Piso 9°",
+      "url": "./sample-assets/floor-piso9-3d.jpg",
+      "mediaKey": null,
+      "nightUrl": null,
+      "nightMediaKey": null
+    },
+    {
+      "id": "rv-3",
+      "title": "Interior Living & Comedor Integrado",
+      "url": "./sample-assets/render-interior-1.jpg",
+      "mediaKey": null,
+      "nightUrl": null,
+      "nightMediaKey": null
+    },
+    {
+      "id": "rv-4",
+      "title": "Fachada Nocturna Iluminada",
+      "url": "./sample-assets/render-nocturno.jpg",
+      "mediaKey": null,
+      "nightUrl": null,
+      "nightMediaKey": null
+    },
+    {
+      "id": "rv-5",
+      "title": "Planta 3D Piso 35° Penthouse",
+      "url": "./sample-assets/floor-piso35-3d.jpg",
+      "mediaKey": null,
+      "nightUrl": null,
+      "nightMediaKey": null
+    },
+    {
+      "id": "rv-6",
+      "title": "Azotea & Sky Deck Piso 36°",
+      "url": "./sample-assets/floor-azotea-3d.jpg",
+      "mediaKey": null,
+      "nightUrl": null,
+      "nightMediaKey": null
+    }
+  ],
+  "rooms360": [
+    {
+      "id": "living",
+      "levelId": "floor-9",
+      "name": "Grand Living Obsidiana & Oro",
+      "subtitle": "Doble altura · Ventanal Panorámico",
+      "themeColor": "#161410",
+      "customImageUrl": "./media/PRJ-009/quick-360-living-day-1798360739850.jpg",
+      "mediaKey": null,
+      "hotspots": [],
+      "customNightImageUrl": null,
+      "nightMediaKey": null
+    },
+    {
+      "id": "kitchen",
+      "levelId": "floor-9",
+      "name": "Cocina Isla Sahara Noir",
+      "subtitle": "Cuarzo & Latón Cepillado",
+      "themeColor": "#1a1712",
+      "customImageUrl": null,
+      "mediaKey": null,
+      "hotspots": [
+        {
+          "arrow": "floor-ring",
+          "lon": -140,
+          "lat": -14,
+          "targetRoomId": "living",
+          "label": "Volver al Living"
+        },
+        {
+          "arrow": "floor-ring",
+          "lon": 65,
+          "lat": -14,
+          "targetRoomId": "terrace",
+          "label": "Salir a Terraza"
+        }
+      ],
+      "customNightImageUrl": null,
+      "nightMediaKey": null
+    },
+    {
+      "id": "master",
+      "levelId": "floor-20",
+      "name": "Dormitorio Master Suite",
+      "subtitle": "Vestidor Walk-in & Balcón",
+      "themeColor": "#1c1614",
+      "customImageUrl": null,
+      "mediaKey": null,
+      "hotspots": [
+        {
+          "arrow": "floor-ring",
+          "lon": 120,
+          "lat": -14,
+          "targetRoomId": "living",
+          "label": "Volver al Living"
+        },
+        {
+          "arrow": "floor-ring",
+          "lon": -20,
+          "lat": -12,
+          "targetRoomId": "pool",
+          "label": "Ir al Sky Pool"
+        }
+      ],
+      "customNightImageUrl": null,
+      "nightMediaKey": null
+    },
+    {
+      "id": "terrace",
+      "levelId": "floor-9",
+      "name": "Galería & Wine Lounge",
+      "subtitle": "Deck Cumarú & Parrillero",
+      "themeColor": "#151814",
+      "customImageUrl": null,
+      "mediaKey": null,
+      "hotspots": [
+        {
+          "arrow": "floor-ring",
+          "lon": -35,
+          "lat": -14,
+          "targetRoomId": "living",
+          "label": "Entrar al Living"
+        },
+        {
+          "arrow": "floor-ring",
+          "lon": 25,
+          "lat": -12,
+          "targetRoomId": "pool",
+          "label": "Avanzar a Piscina"
+        }
+      ],
+      "customNightImageUrl": null,
+      "nightMediaKey": null
+    },
+    {
+      "id": "pool",
+      "levelId": "floor-35",
+      "name": "Sky Pool & Rooftop",
+      "subtitle": "Vista 360° de la Ciudad",
+      "themeColor": "#0e1920",
+      "customImageUrl": null,
+      "mediaKey": null,
+      "hotspots": [
+        {
+          "arrow": "floor-ring",
+          "lon": 180,
+          "lat": -12,
+          "targetRoomId": "terrace",
+          "label": "Volver a Galería"
+        },
+        {
+          "arrow": "floor-ring",
+          "lon": 145,
+          "lat": -12,
+          "targetRoomId": "master",
+          "label": "Master Suite"
+        }
+      ],
+      "customNightImageUrl": null,
+      "nightMediaKey": null
+    },
+    {
+      "id": "room-floor-custom-1798359229620-1",
+      "levelId": "floor-custom-1798359229620",
+      "name": "NIVEL 6 · Vista 360° #1",
+      "subtitle": "Recorrido 360° exclusivo de NIVEL 6",
+      "themeColor": "#161410",
+      "customImageUrl": null,
+      "mediaKey": null,
+      "hotspots": [],
+      "customNightImageUrl": null,
+      "nightMediaKey": null
+    },
+    {
+      "id": "room-plan-1798359704092-4xf",
+      "levelId": "floor-custom-1798359139300",
+      "name": "Ir",
+      "subtitle": "Panorama 360° HD",
+      "customImageUrl": "./media/PRJ-009/pano360-room-plan-1798359704092-4xf.jpg",
+      "mediaKey": null,
+      "hotspots": [
+        {
+          "arrow": "door",
+          "label": "Cocina",
+          "targetRoomId": "room-plan-1798360421808-mwv",
+          "lon": -36.6,
+          "lat": -5.2
+        },
+        {
+          "arrow": "door",
+          "label": "Baño varones",
+          "targetRoomId": "room-plan-1798359975846-bdr",
+          "lon": -63.48528497464924,
+          "lat": -6.004069771358951
+        },
+        {
+          "arrow": "floor-ring",
+          "label": "Ir",
+          "targetRoomId": "room-plan-1798359755152-cj0",
+          "lon": -160.53521349644748,
+          "lat": -4.129056277732885
+        }
+      ],
+      "customNightImageUrl": null,
+      "nightMediaKey": null
+    },
+    {
+      "id": "room-plan-1798359755152-cj0",
+      "levelId": "floor-custom-1798359139300",
+      "name": "Ir",
+      "subtitle": "Panorama 360° HD",
+      "customImageUrl": "./media/PRJ-009/pano360-room-plan-1798359755152-cj0.jpg",
+      "mediaKey": null,
+      "hotspots": [
+        {
+          "arrow": "door",
+          "label": "Baño damas",
+          "targetRoomId": "room-plan-1798359946395-et4",
+          "lon": -10.222874057201096,
+          "lat": -5.442245450675105
+        },
+        {
+          "arrow": "door",
+          "label": "Deposito",
+          "targetRoomId": "room-plan-1798360406986-w4e",
+          "lon": -51.824939088030256,
+          "lat": -1.4076141004245568
+        },
+        {
+          "arrow": "floor-ring",
+          "label": "Ir",
+          "targetRoomId": "room-plan-1798359704092-4xf",
+          "lon": 88.6354950623265,
+          "lat": -8.757114751921952
+        }
+      ],
+      "customNightImageUrl": null,
+      "nightMediaKey": null
+    },
+    {
+      "id": "room-plan-1798359946395-et4",
+      "levelId": "floor-custom-1798359139300",
+      "name": "Baño Damas",
+      "subtitle": "Panorama 360° HD",
+      "customImageUrl": "./media/PRJ-009/pano360-room-plan-1798359946395-et4.jpg",
+      "mediaKey": null,
+      "hotspots": [],
+      "customNightImageUrl": null,
+      "nightMediaKey": null
+    },
+    {
+      "id": "room-plan-1798359975846-bdr",
+      "levelId": "floor-custom-1798359139300",
+      "name": "Baño Varones",
+      "subtitle": "Panorama 360° HD",
+      "customImageUrl": "./media/PRJ-009/pano360-room-plan-1798359975846-bdr.jpg",
+      "mediaKey": null,
+      "hotspots": [],
+      "customNightImageUrl": null,
+      "nightMediaKey": null
+    },
+    {
+      "id": "room-plan-1798360406986-w4e",
+      "levelId": "floor-custom-1798359139300",
+      "name": "Deposito",
+      "subtitle": "Panorama 360° HD",
+      "customImageUrl": "./media/PRJ-009/pano360-room-plan-1798360406986-w4e.jpg",
+      "mediaKey": null,
+      "hotspots": [],
+      "customNightImageUrl": null,
+      "nightMediaKey": null
+    },
+    {
+      "id": "room-plan-1798360421808-mwv",
+      "levelId": "floor-custom-1798359139300",
+      "name": "Cocina",
+      "subtitle": "Panorama 360° HD",
+      "customImageUrl": "./media/PRJ-009/pano360-room-plan-1798360421808-mwv.jpg",
+      "mediaKey": null,
+      "hotspots": [
+        {
+          "arrow": "door",
+          "label": "Salir",
+          "targetRoomId": "room-plan-1798359704092-4xf",
+          "lon": 171.92359564183107,
+          "lat": -3.4101991873928115
+        }
+      ],
+      "customNightImageUrl": null,
+      "nightMediaKey": null
+    },
+    {
+      "id": "room-plan-1798361047627-ydb",
+      "levelId": "floor-custom-1798359229620",
+      "name": "Area de juegos",
+      "subtitle": "Panorama 360° HD",
+      "customImageUrl": "./media/PRJ-009/pano360-room-plan-1798361047627-ydb.jpg",
+      "mediaKey": null,
+      "hotspots": [
+        {
+          "arrow": "door",
+          "label": "Sala",
+          "targetRoomId": "room-plan-1798361085201-qjg",
+          "lon": 56.723882776152834,
+          "lat": -8.95745997606262
+        },
+        {
+          "arrow": "door",
+          "label": "Parrilero",
+          "targetRoomId": "room-plan-1798361108702-huf",
+          "lon": 88.73383173404575,
+          "lat": -2.9045594864967166
+        }
+      ],
+      "customNightImageUrl": null,
+      "nightMediaKey": null
+    },
+    {
+      "id": "room-plan-1798361085201-qjg",
+      "levelId": "floor-custom-1798359229620",
+      "name": "Sala comedor",
+      "subtitle": "Panorama 360° HD",
+      "customImageUrl": "./media/PRJ-009/pano360-room-plan-1798361085201-qjg.jpg",
+      "mediaKey": null,
+      "hotspots": [
+        {
+          "arrow": "up-right",
+          "label": "Area de juegos",
+          "targetRoomId": "room-plan-1798361047627-ydb",
+          "lon": -2.392772438129887,
+          "lat": -1.9956280953543917
+        }
+      ],
+      "customNightImageUrl": null,
+      "nightMediaKey": null
+    },
+    {
+      "id": "room-plan-1798361108702-huf",
+      "levelId": "floor-custom-1798359229620",
+      "name": "Parrillero",
+      "subtitle": "Panorama 360° HD",
+      "customImageUrl": "./media/PRJ-009/pano360-room-plan-1798361108702-huf.jpg",
+      "mediaKey": null,
+      "hotspots": [
+        {
+          "arrow": "door",
+          "label": "Sala",
+          "targetRoomId": "room-plan-1798361085201-qjg",
+          "lon": 101.76295200878893,
+          "lat": -6.193009226211516
+        }
+      ],
+      "customNightImageUrl": null,
+      "nightMediaKey": null
+    }
+  ],
+  "activeRoom360Id": "living",
+  "isPlacingHotspot360": false,
+  "pendingHotspotCoords": {
+    "lon": 0,
+    "lat": 0
+  },
+  "finishes": {
+    "activeTabId": "tab-living",
+    "tabs": [
+      {
+        "id": "tab-living",
+        "name": "🛋️ Living & Comedor",
+        "leftId": "f-liv-1",
+        "rightId": "f-liv-2",
+        "items": [
+          {
+            "id": "f-liv-1",
+            "name": "Obsidian Gold · Mármol Sahara Noir",
+            "url": "./sample-assets/render-interior-1.jpg",
+            "mediaKey": null,
+            "palette": "obsidian_gold"
+          },
+          {
+            "id": "f-liv-2",
+            "name": "Roble Natural & Cuarzo Calacatta",
+            "url": "./sample-assets/render-amenities.jpg",
+            "mediaKey": null,
+            "palette": "nordic"
+          },
+          {
+            "id": "f-liv-3",
+            "name": "Porcelanato Gris & Hormigón",
+            "url": "./sample-assets/render-nocturno.jpg",
+            "mediaKey": null,
+            "palette": "minimal"
+          }
+        ]
+      },
+      {
+        "id": "tab-kitchen",
+        "name": "🍳 Cocina",
+        "leftId": "f-kit-1",
+        "rightId": "f-kit-2",
+        "items": [
+          {
+            "id": "f-kit-1",
+            "name": "Isla Mármol Negro & Latón",
+            "url": null,
+            "mediaKey": null,
+            "palette": "obsidian_gold"
+          },
+          {
+            "id": "f-kit-2",
+            "name": "Cuarzo Blanco & Madera Clara",
+            "url": null,
+            "mediaKey": null,
+            "palette": "nordic"
+          }
+        ]
+      },
+      {
+        "id": "tab-bath",
+        "name": "🛁 Baños",
+        "leftId": "f-bth-1",
+        "rightId": "f-bth-2",
+        "items": [
+          {
+            "id": "f-bth-1",
+            "name": "Piedra Sinterizada & Grifería Dorada",
+            "url": null,
+            "mediaKey": null,
+            "palette": "obsidian_gold"
+          },
+          {
+            "id": "f-bth-2",
+            "name": "Travertino Mate & Negro Mate",
+            "url": null,
+            "mediaKey": null,
+            "palette": "minimal"
+          }
+        ]
+      },
+      {
+        "id": "tab-bedroom",
+        "name": "🛏️ Dormitorios",
+        "leftId": "f-bed-1",
+        "rightId": "f-bed-2",
+        "items": [
+          {
+            "id": "f-bed-1",
+            "name": "Nogal Americano & Lino Arena",
+            "url": null,
+            "mediaKey": null,
+            "palette": "nordic"
+          },
+          {
+            "id": "f-bed-2",
+            "name": "Suite Obsidiana & Iluminación LED",
+            "url": null,
+            "mediaKey": null,
+            "palette": "obsidian_gold"
+          }
+        ]
+      }
+    ]
+  },
+  "location": {
+    "lat": -17.783327,
+    "lng": -63.18214,
+    "zoom": 13,
+    "placeName": "Equipetrol · Santa Cruz",
+    "pois": [
+      {
+        "id": "poi-1",
+        "name": "Ventura Mall",
+        "icon": "🛍️",
+        "color": "#d4af37",
+        "note": "3 min · 850 m",
+        "lat": -17.7544,
+        "lng": -63.1996
+      },
+      {
+        "id": "poi-2",
+        "name": "Parque Urbano Central",
+        "icon": "🌳",
+        "color": "#22c55e",
+        "note": "5 min · 1.4 km",
+        "lat": -17.7918,
+        "lng": -63.173
+      },
+      {
+        "id": "poi-3",
+        "name": "Clínica Foianini",
+        "icon": "🏥",
+        "color": "#38bdf8",
+        "note": "4 min · 1.1 km",
+        "lat": -17.7785,
+        "lng": -63.1892
+      }
+    ]
+  },
+  "customModel3D": {
+    "name": null,
+    "ext": null,
+    "url": null,
+    "mtlUrl": null,
+    "mediaKey": null,
+    "mtlMediaKey": null
+  }
+}

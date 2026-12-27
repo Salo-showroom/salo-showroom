@@ -261,11 +261,13 @@ const defaultState = {
   isDrawingPolygon: false,
   isPlacingPlanPoint: false,
   isPlacingDirectPlanPoint: false,
+  isPlacingInfo360: false,
   planPoints: [],
   editingPolygonUnitId: null,
   editingShapeUnitId: null,
   editingFloorId: null,
   editingHotspotIndex: null,
+  editingInfo360Index: null,
   draftPolygonPoints: [],
   visibleFields: { ...DEFAULT_VISIBLE_FIELDS },
   visibleFieldsByLevel: {},
@@ -1886,8 +1888,11 @@ function applyRoleUI() {
   if (mode === 'public') {
     resetPolygonDrawingState(false);
     state.isPlacingPlanPoint = false;
+    state.isPlacingDirectPlanPoint = false;
     if (state.editingShapeUnitId) exitPolygonShapeEdit(false);
     state.isPlacingHotspot360 = false;
+    state.isPlacingInfo360 = false;
+    hideTour360InfoCard();
     locationMap.isPlacingPoi = false;
     document.body.classList.remove('placing-plan-point');
     document.getElementById('plan-point-place-banner')?.classList.remove('active');
@@ -2215,52 +2220,76 @@ function openPdfViewer(url, caption = 'Documento PDF') {
   modal.classList.add('open');
 }
 
+let openDirectPlanPointModalFn = null;
+
 function openPlanActionPopover(cb, unit, anchorEvent = null, directPointId = null) {
   const pop = document.getElementById('plan-action-popover');
   const titleEl = document.getElementById('pap-title');
   const typeEl = document.getElementById('pap-type');
+  const descEl = document.getElementById('pap-desc');
+  const viewBtn = document.getElementById('btn-pap-view');
   if (!pop || !cb) return;
 
   if (titleEl) titleEl.textContent = cb.label || 'Vista';
   if (typeEl) {
-    typeEl.textContent = cb.actionType === 'tour360'
-      ? '🌐 Recorrido Panorámico 360°'
-      : (cb.actionType === 'pdf' ? '📄 Plano / Documento PDF' : '🖼️ Fotografía / Imagen');
+    if (cb.actionType === 'label') typeEl.textContent = '🏷️ Etiqueta / Información';
+    else if (cb.actionType === 'tour360') typeEl.textContent = '🌐 Recorrido Panorámico 360°';
+    else if (cb.actionType === 'pdf') typeEl.textContent = '📄 Plano / Documento PDF';
+    else typeEl.textContent = '🖼️ Fotografía / Imagen';
+  }
+  if (descEl) {
+    const descTxt = String(cb.description || '').trim();
+    descEl.textContent = descTxt;
+    descEl.style.display = descTxt ? 'block' : 'none';
+  }
+  if (viewBtn) {
+    viewBtn.style.display = cb.actionType === 'label' ? 'none' : 'inline-flex';
+  }
+
+  const editDirectBtn = document.getElementById('btn-pap-edit-direct');
+  if (editDirectBtn) {
+    if (directPointId && isEditor()) {
+      editDirectBtn.style.display = 'inline-flex';
+      editDirectBtn.onclick = () => {
+        closePlanActionPopover();
+        if (typeof openDirectPlanPointModalFn === 'function') {
+          openDirectPlanPointModalFn(null, directPointId);
+        }
+      };
+    } else {
+      editDirectBtn.style.display = 'none';
+      editDirectBtn.onclick = null;
+    }
   }
 
   // Optional editor delete button for direct standalone plan points
-  let delDirectBtn = document.getElementById('btn-pap-del-direct');
-  if (directPointId && isEditor()) {
-    if (!delDirectBtn) {
-      delDirectBtn = document.createElement('button');
-      delDirectBtn.type = 'button';
-      delDirectBtn.id = 'btn-pap-del-direct';
-      delDirectBtn.className = 'glass-pill-btn';
-      delDirectBtn.style.cssText = 'color:#f87171;border-color:rgba(239,68,68,0.4);padding:4px 9px;font-size:10.5px;';
-      delDirectBtn.textContent = '🗑️ Eliminar';
-      document.getElementById('btn-pap-view')?.parentElement?.appendChild(delDirectBtn);
+  const delDirectBtn = document.getElementById('btn-pap-del-direct');
+  if (delDirectBtn) {
+    if (directPointId && isEditor()) {
+      delDirectBtn.style.display = 'inline-flex';
+      delDirectBtn.onclick = () => {
+        state.planPoints = (state.planPoints || []).filter((p) => p.id !== directPointId);
+        savePersistedState();
+        closePlanActionPopover();
+        renderMasterplanOverlays();
+        showToast('Botón en planta eliminado');
+      };
+    } else {
+      delDirectBtn.style.display = 'none';
+      delDirectBtn.onclick = null;
     }
-    delDirectBtn.style.display = 'inline-flex';
-    delDirectBtn.onclick = () => {
-      state.planPoints = (state.planPoints || []).filter((p) => p.id !== directPointId);
-      savePersistedState();
-      closePlanActionPopover();
-      renderMasterplanOverlays();
-      showToast('Punto en plano eliminado');
-    };
-  } else if (delDirectBtn) {
-    delDirectBtn.style.display = 'none';
   }
 
   activePlanPopoverAction = async () => {
     closePlanActionPopover();
+    if (cb.actionType === 'label') return;
     if (cb.actionType === 'tour360') {
       const scopeLvl = state.activeLevelId !== 'facade' ? state.activeLevelId : (unit?.targetLevelId || null);
       await openFloorTour360(scopeLvl, cb.targetRoom360Id || null, true);
     } else if (cb.actionType === 'pdf') {
       const pdfSrc = cb.pdfMediaKey ? (await getMediaUrl(cb.pdfMediaKey)) || cb.pdfUrl : (cb.fileMediaKey ? (await getMediaUrl(cb.fileMediaKey)) || cb.fileUrl : (cb.pdfUrl || cb.fileUrl));
       if (pdfSrc) openPdfViewer(pdfSrc, cb.label || 'Documento PDF');
-      else showToast('Este punto aún no tiene un archivo PDF asignado');
+      else showToast('Este botón aún no tiene un archivo PDF asignado');
     } else {
       const photoSrc = cb.photoMediaKey ? (await getMediaUrl(cb.photoMediaKey)) || cb.photoUrl : (cb.fileMediaKey ? (await getMediaUrl(cb.fileMediaKey)) || cb.fileUrl : (cb.photoUrl || cb.fileUrl));
       const nightSrc = cb.nightPhotoMediaKey ? (await getMediaUrl(cb.nightPhotoMediaKey)) || cb.nightPhotoUrl : (cb.rebarMediaKey ? (await getMediaUrl(cb.rebarMediaKey)) || cb.rebarUrl : (cb.nightPhotoUrl || cb.rebarUrl || null));
@@ -2269,13 +2298,28 @@ function openPlanActionPopover(cb, unit, anchorEvent = null, directPointId = nul
     }
   };
 
-  const cx = anchorEvent?.clientX ?? (window.innerWidth / 2);
-  const cy = anchorEvent?.clientY ?? (window.innerHeight / 2);
-  const left = Math.max(12, Math.min(window.innerWidth - 260, cx - 110));
-  const top = Math.max(60, Math.min(window.innerHeight - 150, cy - 20));
-  pop.style.left = `${left}px`;
-  pop.style.top = `${top}px`;
+  const positionPlanPopover = () => {
+    const vw = window.innerWidth;
+    const vh = window.innerHeight;
+    const pad = 12;
+    const topFloor = 58;
+    const w = pop.offsetWidth || 260;
+    const h = pop.offsetHeight || 160;
+    const cx = anchorEvent?.clientX ?? (vw / 2);
+    const cy = anchorEvent?.clientY ?? (vh / 2);
+    const left = Math.max(pad, Math.min(vw - w - pad, cx - w / 2));
+    let top = cy - 20;
+    if (top + h > vh - pad) top = cy - h - 14;
+    top = Math.max(topFloor, Math.min(vh - h - pad, top));
+    pop.style.left = `${Math.round(left)}px`;
+    pop.style.top = `${Math.round(top)}px`;
+  };
+
   pop.classList.add('open');
+  positionPlanPopover();
+  requestAnimationFrame(() => {
+    if (pop.classList.contains('open')) positionPlanPopover();
+  });
 }
 
 /* ==========================================================================
@@ -3926,6 +3970,39 @@ function renderMasterplanOverlays() {
   const pinsContainer = document.getElementById('pins-container');
   if (!svg || !pinsContainer) return;
 
+  const renderDirectPlanPointsOverlay = () => {
+    (state.planPoints || [])
+      .filter((dp) => dp && dp.levelId === state.activeLevelId)
+      .forEach((dp) => {
+        const pt = document.createElement('button');
+        pt.type = 'button';
+        const typeClass = dp.actionType === 'pdf'
+          ? 'is-pdf'
+          : (dp.actionType === 'tour360' ? 'is-360' : (dp.actionType === 'label' ? 'is-label' : ''));
+        pt.className = `plan-render-point ${typeClass}`.trim();
+        pt.dataset.directPointId = dp.id;
+        pt.style.left = `${dp.coords?.x ?? 50}%`;
+        pt.style.top = `${dp.coords?.y ?? 50}%`;
+        pt.style.setProperty('--pt-color', dp.color || '#38bdf8');
+        const iconTxt = dp.actionType === 'pdf'
+          ? '📄 '
+          : (dp.actionType === 'tour360' ? '🌐 ' : (dp.actionType === 'label' ? '🏷️ ' : '🖼️ '));
+        pt.title = dp.actionType === 'label'
+          ? `${dp.label}${dp.description ? ` — ${dp.description}` : ''}`
+          : (dp.actionType === 'tour360'
+            ? `Abrir 360°: ${dp.label}`
+            : (dp.actionType === 'pdf' ? `Abrir PDF: ${dp.label}` : `Ver Imagen: ${dp.label}`));
+        pt.innerHTML = `<span class="plan-render-point-dot"></span><span>${iconTxt}${escapeHtml(dp.label)}</span>`;
+        pt.addEventListener('click', (e) => {
+          if (state.isDrawingPolygon || state.isPlacingPlanPoint || state.isPlacingDirectPlanPoint) return;
+          e.stopPropagation();
+          hideUnitHoverTooltip();
+          openPlanActionPopover(dp, null, e, dp.id);
+        });
+        pinsContainer.appendChild(pt);
+      });
+  };
+
   svg.innerHTML = '';
   pinsContainer.innerHTML = '';
   syncPlanModeButtons();
@@ -4155,27 +4232,8 @@ function renderMasterplanOverlays() {
     });
   });
 
-  // Render standalone direct points placed on Plano en Planta (Image or PDF)
-  (state.planPoints || [])
-    .filter((dp) => dp && dp.levelId === state.activeLevelId)
-    .forEach((dp) => {
-      const pt = document.createElement('button');
-      pt.type = 'button';
-      pt.className = `plan-render-point ${dp.actionType === 'pdf' ? 'is-pdf' : ''}`;
-      pt.dataset.directPointId = dp.id;
-      pt.style.left = `${dp.coords?.x ?? 50}%`;
-      pt.style.top = `${dp.coords?.y ?? 50}%`;
-      pt.style.setProperty('--pt-color', dp.color || '#38bdf8');
-      pt.title = dp.actionType === 'pdf' ? `Abrir PDF: ${dp.label}` : `Ver Imagen: ${dp.label}`;
-      pt.innerHTML = `<span class="plan-render-point-dot"></span><span>${dp.actionType === 'pdf' ? '📄 ' : '🖼️ '}${escapeHtml(dp.label)}</span>`;
-      pt.addEventListener('click', (e) => {
-        if (state.isDrawingPolygon || state.isPlacingPlanPoint || state.isPlacingDirectPlanPoint) return;
-        e.stopPropagation();
-        hideUnitHoverTooltip();
-        openPlanActionPopover(dp, null, e, dp.id);
-      });
-      pinsContainer.appendChild(pt);
-    });
+  // Render standalone direct buttons placed on floor plan images (Label, Photo, 360°, or PDF)
+  renderDirectPlanPointsOverlay();
 
   // Render floating "🏢 Ir a Planta →" button when previewing a floor from Exterior sidebar
   if (isExterior && state.previewFloorLevelId && !state.isDrawingPolygon && !state.isPlacingPlanPoint) {
@@ -4506,8 +4564,26 @@ function promptAndCloneFloor(sourceLevelId) {
   renderStudioFloorsTab();
   renderStudioTransitionsTab();
   renderUnitsCatalog();
+  syncOpenDrawerAfterLevelsChange();
   showToast(`Piso "${newName}" clonado con todas sus vistas y botones`);
   return clonedLvl;
+}
+
+function syncOpenDrawerAfterLevelsChange() {
+  const drawer = document.getElementById('unit-drawer');
+  if (!state.selectedUnitId) {
+    drawer?.classList.remove('open');
+    return;
+  }
+  const unit = state.units.find((u) => u.id === state.selectedUnitId);
+  if (!unit) {
+    state.selectedUnitId = null;
+    drawer?.classList.remove('open');
+    return;
+  }
+  if (drawer?.classList.contains('open')) {
+    selectUnit(unit.id, false);
+  }
 }
 
 function deleteFloorById(levelId) {
@@ -4519,6 +4595,13 @@ function deleteFloorById(levelId) {
   if (!lvl) return;
   state.levels = state.levels.filter((l) => l.id !== levelId);
   state.units = state.units.filter((u) => u.levelId !== levelId);
+  const fallbackFloorId = state.levels.find((l) => l.id !== 'facade')?.id || 'facade';
+  state.units.forEach((u) => {
+    if (u && u.targetLevelId === levelId) {
+      u.targetLevelId = (u.levelId && u.levelId !== 'facade') ? u.levelId : fallbackFloorId;
+      u.defaultRoom360 = getRooms360ForScope(u.targetLevelId)[0]?.id || null;
+    }
+  });
   state.rooms360 = state.rooms360.filter((r) => r.levelId !== levelId);
   state.transitions.slots = (state.transitions.slots || []).filter((s) => s.fromLevelId !== levelId && s.toLevelId !== levelId);
   if (state.visibleFieldsByLevel) delete state.visibleFieldsByLevel[levelId];
@@ -4527,11 +4610,15 @@ function deleteFloorById(levelId) {
     state.is2DPlanMode = false;
   }
   if (state.editingFloorId === levelId) state.editingFloorId = null;
+  if (state.editingShapeUnitId && !state.units.some((u) => u.id === state.editingShapeUnitId)) {
+    exitPolygonShapeEdit(false);
+  }
   savePersistedState();
   renderLevelsSidebar();
   drawMasterplanRender();
   applyFieldVisibilityToDrawer();
   renderMasterplanOverlays();
+  syncOpenDrawerAfterLevelsChange();
   renderExistingFloorsManageList();
   renderTour360FloorsPanel();
   renderStudioFloorsTab();
@@ -4744,9 +4831,25 @@ function saveFloorFromModal() {
   savePersistedState();
   renderLevelsSidebar();
   renderTour360FloorsPanel();
-  document.getElementById('modal-floor-creator')?.classList.remove('open');
+  const fcModal = document.getElementById('modal-floor-creator');
+  if (fcModal) {
+    fcModal.classList.remove('open');
+    fcModal.style.zIndex = '';
+  }
 
   if (floorDraft.linkToPolygonModal) {
+    const hostSelect = document.getElementById('poly-input-host-level');
+    if (hostSelect) {
+      const prevHostVal = hostSelect.value;
+      hostSelect.innerHTML = '';
+      state.levels.forEach((lvl) => {
+        const opt = document.createElement('option');
+        opt.value = lvl.id;
+        opt.textContent = lvl.name;
+        hostSelect.appendChild(opt);
+      });
+      hostSelect.value = state.levels.some((l) => l.id === prevHostVal) ? prevHostVal : state.activeLevelId;
+    }
     const targetSelect = document.getElementById('poly-input-target-level');
     if (targetSelect) {
       targetSelect.innerHTML = '';
@@ -4758,13 +4861,16 @@ function saveFloorFromModal() {
       });
       targetSelect.value = targetLvlId;
     }
+    syncOpenDrawerAfterLevelsChange();
     showToast(`Piso "${name}" creado y vinculado al polígono`);
   } else if (state.activeView === 'studio') {
     showToast(`Nivel "${name}" guardado`);
     populateTransitionSelectors();
     renderStudioFloorsTab();
     renderStudioTransitionsTab();
+    syncOpenDrawerAfterLevelsChange();
   } else {
+    syncOpenDrawerAfterLevelsChange();
     showToast(`Nivel "${name}" guardado`);
     navigateToLevelWithTransition(targetLvlId, 'auto', true);
   }
@@ -5385,6 +5491,20 @@ function selectUnit(unitId, ensureOpen = false) {
 
   const currentLvl = state.levels.find((l) => l.id === state.activeLevelId);
   const targetLvl = state.levels.find((l) => l.id === (unit.targetLevelId || unit.levelId)) || state.levels[0];
+  const assignSel = document.getElementById('drawer-assign-target-level');
+  if (assignSel) {
+    assignSel.innerHTML = '';
+    state.levels.forEach((lvl) => {
+      const opt = document.createElement('option');
+      opt.value = lvl.id;
+      opt.textContent = lvl.name || lvl.badge || lvl.id;
+      assignSel.appendChild(opt);
+    });
+    const resolvedTargetId = (unit.targetLevelId && state.levels.some((l) => l.id === unit.targetLevelId))
+      ? unit.targetLevelId
+      : (targetLvl?.id || state.activeLevelId);
+    assignSel.value = resolvedTargetId;
+  }
   const previewWrap = document.getElementById('drawer-floor-preview-wrap');
   const goFloorBtn = document.getElementById('btn-drawer-transition-to-floor');
   const isSameLevel = targetLvl && targetLvl.id === state.activeLevelId;
@@ -5652,9 +5772,17 @@ function renderDraftCustomButtons() {
 function openPolygonEditorModal(existingUnit = null) {
   if (!isEditor()) return;
   const modal = document.getElementById('modal-polygon-editor');
+  const hostSelect = document.getElementById('poly-input-host-level');
   const targetSelect = document.getElementById('poly-input-target-level');
+  if (hostSelect) hostSelect.innerHTML = '';
   targetSelect.innerHTML = '';
   state.levels.forEach((lvl) => {
+    if (hostSelect) {
+      const hOpt = document.createElement('option');
+      hOpt.value = lvl.id;
+      hOpt.textContent = lvl.name;
+      hostSelect.appendChild(hOpt);
+    }
     const opt = document.createElement('option');
     opt.value = lvl.id;
     opt.textContent = lvl.name;
@@ -5703,11 +5831,13 @@ function openPolygonEditorModal(existingUnit = null) {
     if (document.getElementById('poly-input-solidslabs')) document.getElementById('poly-input-solidslabs').value = existingUnit.solidSlabs ?? 0;
     if (document.getElementById('poly-input-droppanels')) document.getElementById('poly-input-droppanels').value = existingUnit.dropPanelSlabs ?? 0;
     if (document.getElementById('poly-input-struct-area')) document.getElementById('poly-input-struct-area').value = existingUnit.area ?? 0;
+    if (hostSelect) hostSelect.value = existingUnit.levelId || state.activeLevelId;
     targetSelect.value = existingUnit.targetLevelId || state.activeLevelId;
     draftCustomLines = structuredClone(existingUnit.customLines || []);
     draftCustomButtons = structuredClone(existingUnit.customButtons || []);
   } else {
     state.editingPolygonUnitId = null;
+    if (hostSelect) hostSelect.value = state.activeLevelId;
     const nextNum = state.units.length + 1;
     document.getElementById('poly-input-name').value = isStruct
       ? (state.activeLevelId === 'facade' ? `Nivel Estructural ${nextNum}` : `Sector / Elemento ${nextNum}`)
@@ -5760,35 +5890,90 @@ function savePolygonFromModal() {
   const slabs2Way = Number(document.getElementById('poly-input-slabs2way')?.value) || 0;
   const solidSlabs = Number(document.getElementById('poly-input-solidslabs')?.value) || 0;
   const dropPanelSlabs = Number(document.getElementById('poly-input-droppanels')?.value) || 0;
-  const targetLevelId = document.getElementById('poly-input-target-level').value || state.activeLevelId;
+  const hostLevelId = document.getElementById('poly-input-host-level')?.value || state.activeLevelId;
+  let targetLevelId = document.getElementById('poly-input-target-level').value || state.activeLevelId;
   const customLines = structuredClone(draftCustomLines);
   const customButtons = structuredClone(draftCustomButtons);
 
   if (state.editingPolygonUnitId) {
     const u = state.units.find((x) => x.id === state.editingPolygonUnitId);
-    if (u) Object.assign(u, { code: name, buttonText, showAvailability, status, price, area, beds, baths, kitchens, columns, beams, slabs2Way, solidSlabs, dropPanelSlabs, targetLevelId, customLines, customButtons });
-    savePersistedState();
-    selectUnit(state.editingPolygonUnitId, true);
-    showToast('Polígono y panel actualizados');
+    if (u) {
+      const prevLevelId = u.levelId;
+      const prevTargetLevelId = u.targetLevelId;
+      // When moving a same-floor polygon to another floor, keep targetLevelId synced unless explicitly changed
+      if (prevLevelId === prevTargetLevelId && targetLevelId === prevLevelId && hostLevelId !== prevLevelId && hostLevelId !== 'facade') {
+        targetLevelId = hostLevelId;
+      }
+      const hostLvl = state.levels.find((l) => l.id === hostLevelId);
+      const effectiveScope = hostLevelId !== 'facade' ? hostLevelId : targetLevelId;
+      const scopedRooms = getRooms360ForScope(effectiveScope);
+      const currentRoomValid = Boolean(u.defaultRoom360 && scopedRooms.some((r) => r.id === u.defaultRoom360));
+      const nextDefaultRoom360 = currentRoomValid ? u.defaultRoom360 : (scopedRooms[0]?.id || null);
+
+      Object.assign(u, {
+        code: name,
+        buttonText,
+        showAvailability,
+        status,
+        price,
+        area,
+        beds,
+        baths,
+        kitchens,
+        columns,
+        beams,
+        slabs2Way,
+        solidSlabs,
+        dropPanelSlabs,
+        levelId: hostLevelId,
+        floorNum: hostLvl?.floorNum ?? u.floorNum ?? 1,
+        floorLabel: hostLvl?.name || u.floorLabel || (isStruct ? 'Plano en Planta' : 'Planta'),
+        targetLevelId,
+        defaultRoom360: nextDefaultRoom360,
+        customLines,
+        customButtons
+      });
+      savePersistedState();
+      if (hostLevelId !== state.activeLevelId) {
+        if (state.editingShapeUnitId === u.id) exitPolygonShapeEdit(false);
+        document.getElementById('unit-drawer')?.classList.remove('open');
+        const nextOnActive = state.units.find((x) => x.levelId === state.activeLevelId);
+        state.selectedUnitId = nextOnActive ? nextOnActive.id : null;
+        renderMasterplanOverlays();
+        renderUnitsCatalog();
+        showToast(prevLevelId !== hostLevelId
+          ? `Polígono "${name}" reasignado a "${hostLvl?.name || hostLevelId}"`
+          : 'Polígono y panel actualizados');
+      } else {
+        selectUnit(state.editingPolygonUnitId, true);
+        renderUnitsCatalog();
+        showToast('Polígono y panel actualizados');
+      }
+    }
   } else if (state.draftPolygonPoints.length >= 3) {
     const center = recomputePolygonCentroid(state.draftPolygonPoints);
     const savedPoly = state.draftPolygonPoints.map((p) => ({ x: round2(p.x), y: round2(p.y) }));
     const newId = `u-poly-${Date.now()}`;
-    const activeLvl = state.levels.find((l) => l.id === state.activeLevelId);
+    const hostLvl = state.levels.find((l) => l.id === hostLevelId) || state.levels.find((l) => l.id === state.activeLevelId);
     state.units.push({
       id: newId, code: name, buttonText, type: isStruct ? 'Elemento Estructural' : 'Ambiente / Unidad',
-      levelId: state.activeLevelId, targetLevelId, transitionVideo: 'auto',
-      floorNum: activeLvl?.floorNum || 1, floorLabel: activeLvl?.name || (isStruct ? 'Plano en Planta' : 'Planta'),
+      levelId: hostLevelId, targetLevelId, transitionVideo: 'auto',
+      floorNum: hostLvl?.floorNum || 1, floorLabel: hostLvl?.name || (isStruct ? 'Plano en Planta' : 'Planta'),
       area, beds, baths, kitchens, columns, beams, slabs2Way, solidSlabs, dropPanelSlabs,
       price, orientation: isStruct ? 'Estructural' : 'Vista', status, showAvailability,
-      defaultRoom360: getRooms360ForScope(state.activeLevelId)[0]?.id || null,
+      defaultRoom360: getRooms360ForScope(hostLevelId)[0]?.id || null,
       customLines, customButtons,
       center, polygon: savedPoly
     });
     state.showAvailability = true;
     resetPolygonDrawingState(false);
     savePersistedState();
-    selectUnit(newId, true);
+    if (hostLevelId === state.activeLevelId) {
+      selectUnit(newId, true);
+    } else {
+      renderMasterplanOverlays();
+    }
+    renderUnitsCatalog();
     showToast(`Polígono "${name}" guardado`);
   }
   document.getElementById('modal-polygon-editor').classList.remove('open');
@@ -5902,6 +6087,7 @@ let tour360 = {
   sphereMesh: null,
   currentTexture: null,
   isUserInteracting: false,
+  isDraggingHotspot: false,
   lon: 0,
   lat: 0,
   onPointerDownLon: 0,
@@ -5983,7 +6169,7 @@ function handleTour360DeviceOrientation(e) {
   const dBeta = tour360.gyroUnwrappedBeta - tour360.gyroBaselineBeta;
   const dGamma = tour360.gyroUnwrappedGamma - tour360.gyroBaselineGamma;
 
-  if (!tour360.isUserInteracting) {
+  if (!tour360.isUserInteracting && !tour360.isDraggingHotspot) {
     const rawAngle = window.screen?.orientation?.angle ?? window.orientation ?? 0;
     const orientAngle = ((Math.round(Number(rawAngle) || 0) % 360) + 360) % 360;
     let adjPitch = dBeta;
@@ -6184,11 +6370,15 @@ function initTour360Viewer() {
   }
 
   const startTour360Drag = (clientX, clientY, rawEvent = null) => {
+    if (tour360.isDraggingHotspot) return;
     document.getElementById('tour360-drag-hint')?.classList.add('hidden');
-    if (isEditor() && state.isPlacingHotspot360 && rawEvent) {
-      openHotspot360Modal(rawEvent, null);
+    if (isEditor() && (state.isPlacingInfo360 || state.isPlacingHotspot360)) {
+      if (!rawEvent) return;
+      if (state.isPlacingInfo360) openInfo360Modal(rawEvent, null);
+      else openHotspot360Modal(rawEvent, null);
       return;
     }
+    hideTour360InfoCard();
     tour360.isUserInteracting = true;
     domEl.style.cursor = 'grabbing';
     tour360.onPointerDownX = clientX;
@@ -6200,7 +6390,7 @@ function initTour360Viewer() {
   };
 
   const moveTour360Drag = (clientX, clientY) => {
-    if (!tour360.isUserInteracting) return;
+    if (!tour360.isUserInteracting || tour360.isDraggingHotspot) return;
     const dx = clientX - tour360.lastPointerX;
     const dy = clientY - tour360.lastPointerY;
     if (dx === 0 && dy === 0) return;
@@ -6218,7 +6408,7 @@ function initTour360Viewer() {
       tour360.gyroBaselineGamma = null;
     }
     tour360.isUserInteracting = false;
-    domEl.style.cursor = (isEditor() && state.isPlacingHotspot360) ? 'crosshair' : 'grab';
+    domEl.style.cursor = (isEditor() && (state.isPlacingHotspot360 || state.isPlacingInfo360)) ? 'crosshair' : 'grab';
   };
 
   domEl.addEventListener('pointerdown', (e) => {
@@ -6446,9 +6636,168 @@ function renderNumbered360Bar() {
   requestAnimationFrame(updateArrows);
 }
 
+let tour360ActiveInfoAnchor = null;
+let tour360InfoPinned = false;
+let tour360InfoHideTimer = null;
+
+function positionTour360InfoCard(anchorEl) {
+  const card = document.getElementById('tour360-info-card');
+  if (!card || !anchorEl) return;
+  const r = anchorEl.getBoundingClientRect();
+  if (!r.width && !r.height) return;
+
+  const vw = window.innerWidth;
+  const vh = window.innerHeight;
+  const pad = 12;
+  const topFloor = 56;
+  const cardW = card.offsetWidth || Math.min(355, Math.max(230, vw * 0.78));
+  const cardH = card.offsetHeight || 130;
+
+  let left = r.left + r.width / 2 - cardW / 2;
+  left = Math.max(pad, Math.min(vw - cardW - pad, left));
+
+  let top = r.top - cardH - 12;
+  if (top < topFloor) {
+    top = r.bottom + 12;
+  }
+  if (top + cardH > vh - pad) {
+    top = Math.max(topFloor, vh - cardH - pad);
+  }
+
+  card.style.left = `${Math.round(left)}px`;
+  card.style.top = `${Math.round(top)}px`;
+}
+
+function showTour360InfoCard(hs, anchorEl, pinned = false) {
+  const card = document.getElementById('tour360-info-card');
+  if (!card || !hs || !anchorEl) return;
+  if (tour360InfoHideTimer) {
+    clearTimeout(tour360InfoHideTimer);
+    tour360InfoHideTimer = null;
+  }
+  if (tour360ActiveInfoAnchor && tour360ActiveInfoAnchor !== anchorEl) {
+    tour360ActiveInfoAnchor.classList.remove('active');
+  }
+  tour360ActiveInfoAnchor = anchorEl;
+  tour360InfoPinned = Boolean(pinned);
+  anchorEl.classList.add('active');
+
+  const titleEl = document.getElementById('t360-info-title');
+  const descEl = document.getElementById('t360-info-desc');
+  const dotEl = document.getElementById('t360-info-dot');
+  const color = hs.color || '#f5d77f';
+  if (titleEl) titleEl.textContent = hs.label || 'Información';
+  if (descEl) {
+    const txt = String(hs.description || '').trim();
+    descEl.textContent = txt || 'Sin descripción adicional.';
+  }
+  if (dotEl) {
+    dotEl.style.background = color;
+    dotEl.style.boxShadow = `0 0 8px ${color}`;
+  }
+  card.style.borderColor = `color-mix(in srgb, ${color} 58%, rgba(212, 175, 55, 0.35))`;
+  card.classList.add('open');
+  positionTour360InfoCard(anchorEl);
+  requestAnimationFrame(() => {
+    if (tour360ActiveInfoAnchor === anchorEl && card.classList.contains('open')) {
+      positionTour360InfoCard(anchorEl);
+    }
+  });
+}
+
+function hideTour360InfoCard() {
+  if (tour360InfoHideTimer) {
+    clearTimeout(tour360InfoHideTimer);
+    tour360InfoHideTimer = null;
+  }
+  const card = document.getElementById('tour360-info-card');
+  card?.classList.remove('open');
+  if (tour360ActiveInfoAnchor) {
+    tour360ActiveInfoAnchor.classList.remove('active');
+    tour360ActiveInfoAnchor = null;
+  }
+  tour360InfoPinned = false;
+}
+
+function scheduleHideTour360InfoCard() {
+  if (tour360InfoHideTimer) clearTimeout(tour360InfoHideTimer);
+  tour360InfoHideTimer = setTimeout(() => {
+    if (!tour360InfoPinned) hideTour360InfoCard();
+  }, 180);
+}
+
+function attachHotspot360DragBehavior(marker, hs) {
+  if (!isEditor() || !marker || !hs) return;
+  marker.classList.add('is-editor-draggable');
+
+  marker.addEventListener('touchstart', (e) => {
+    if (!isEditor()) return;
+    if (e.target.closest('.hs360-delete-mini, .hs360-edit-mini')) return;
+    e.stopPropagation();
+  }, { passive: true });
+
+  marker.addEventListener('pointerdown', (e) => {
+    if (!isEditor()) return;
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
+    if (e.target.closest('.hs360-delete-mini, .hs360-edit-mini')) return;
+    if (state.isPlacingHotspot360 || state.isPlacingInfo360) return;
+    if (!tour360.renderer || !tour360.camera) return;
+
+    e.stopPropagation();
+    const pointerId = e.pointerId;
+    const startX = e.clientX;
+    const startY = e.clientY;
+    let moved = false;
+
+    const onMove = (ev) => {
+      if (ev.pointerId !== pointerId) return;
+      const dist = Math.hypot(ev.clientX - startX, ev.clientY - startY);
+      if (!moved && dist < 5) return;
+      if (!moved) {
+        moved = true;
+        tour360.isDraggingHotspot = true;
+        tour360.isUserInteracting = false;
+        hideTour360InfoCard();
+        marker.classList.add('dragging');
+      }
+      if (ev.cancelable) ev.preventDefault();
+      const coords = computeTour360SphereCoords(ev);
+      hs.lon = Number(coords.lon.toFixed(2));
+      hs.lat = Number(Math.max(-85, Math.min(85, coords.lat)).toFixed(2));
+      updateHotspots360Projection();
+    };
+
+    const finishDrag = (ev) => {
+      if (ev && ev.pointerId !== undefined && ev.pointerId !== pointerId) return;
+      window.removeEventListener('pointermove', onMove);
+      window.removeEventListener('pointerup', finishDrag);
+      window.removeEventListener('pointercancel', finishDrag);
+      marker.classList.remove('dragging');
+      tour360.isDraggingHotspot = false;
+      if (moved) {
+        if (tour360.gyroEnabled) {
+          tour360.gyroBaselineAlpha = null;
+          tour360.gyroBaselineBeta = null;
+          tour360.gyroBaselineGamma = null;
+        }
+        marker.dataset.justDragged = '1';
+        setTimeout(() => { delete marker.dataset.justDragged; }, 160);
+        savePersistedState();
+        updateHotspots360Projection();
+        showToast('Posición del botón 360° guardada');
+      }
+    };
+
+    window.addEventListener('pointermove', onMove, { passive: false });
+    window.addEventListener('pointerup', finishDrag);
+    window.addEventListener('pointercancel', finishDrag);
+  });
+}
+
 function syncHotspots360DOM() {
   const layer = document.getElementById('tour360-hotspots-layer');
   if (!layer) return;
+  hideTour360InfoCard();
   layer.innerHTML = '';
   tour360.hotspotElements = [];
 
@@ -6457,23 +6806,77 @@ function syncHotspots360DOM() {
 
   room.hotspots.forEach((hs, idx) => {
     const marker = document.createElement('div');
-    marker.className = 'hotspot-360-marker';
     marker.setAttribute('role', 'button');
     marker.setAttribute('tabindex', '0');
 
+    if (hs.kind === 'info') {
+      marker.className = 'hotspot-360-marker is-info-pin';
+      marker.style.setProperty('--info-color', hs.color || '#f5d77f');
+      marker.setAttribute('aria-label', hs.label || 'Información del elemento');
+      marker.innerHTML = `
+        <span class="hs360-info-icon" aria-hidden="true"><span class="hs360-info-pulse"></span>i</span>
+        ${isEditor() ? `<button class="hs360-edit-mini" title="Editar información">✎</button><button class="hs360-delete-mini" title="Eliminar información">✕</button>` : ''}
+      `;
+
+      marker.addEventListener('mouseenter', () => {
+        if (tour360.isDraggingHotspot) return;
+        showTour360InfoCard(hs, marker, false);
+      });
+      marker.addEventListener('mouseleave', () => {
+        if (!tour360InfoPinned) scheduleHideTour360InfoCard();
+      });
+      marker.addEventListener('click', (e) => {
+        e.stopPropagation();
+        if (marker.dataset.justDragged === '1') return;
+        if (e.target.closest('.hs360-delete-mini, .hs360-edit-mini')) return;
+        const cardOpen = document.getElementById('tour360-info-card')?.classList.contains('open');
+        if (tour360InfoPinned && tour360ActiveInfoAnchor === marker && cardOpen) {
+          hideTour360InfoCard();
+        } else {
+          showTour360InfoCard(hs, marker, true);
+        }
+      });
+      const editBtn = marker.querySelector('.hs360-edit-mini');
+      if (editBtn) {
+        editBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          hideTour360InfoCard();
+          openInfo360Modal(null, idx);
+        });
+      }
+      const delBtn = marker.querySelector('.hs360-delete-mini');
+      if (delBtn) {
+        delBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          hideTour360InfoCard();
+          room.hotspots.splice(idx, 1);
+          savePersistedState();
+          syncHotspots360DOM();
+          showToast('Información 360° eliminada');
+        });
+      }
+
+      attachHotspot360DragBehavior(marker, hs);
+      layer.appendChild(marker);
+      tour360.hotspotElements.push({ hs, el: marker });
+      return;
+    }
+
+    marker.className = 'hotspot-360-marker';
     const isFloorRing = !hs.arrow || hs.arrow === 'floor-ring';
     const iconHtml = isFloorRing
       ? `<span class="hs360-floor-ring-wrap">${FLOOR_RING_SVG}</span>`
       : `<span class="hs360-big-arrow-circle">${getArrowSvg(hs.arrow)}</span>`;
 
     marker.innerHTML = `
-      ${hs.label ? `<span class="hs360-title-above">${hs.label}</span>` : ''}
+      ${hs.label ? `<span class="hs360-title-above">${escapeHtml(hs.label)}</span>` : ''}
       ${iconHtml}
       ${isEditor() ? `<button class="hs360-edit-mini" title="Editar texto y botón">✎</button><button class="hs360-delete-mini" title="Eliminar botón">✕</button>` : ''}
     `;
 
     marker.addEventListener('click', (e) => {
       e.stopPropagation();
+      if (marker.dataset.justDragged === '1') return;
       if (e.target.closest('.hs360-delete-mini, .hs360-edit-mini')) return;
       loadRoom360(hs.targetRoomId);
     });
@@ -6495,9 +6898,11 @@ function syncHotspots360DOM() {
       });
     }
 
+    attachHotspot360DragBehavior(marker, hs);
     layer.appendChild(marker);
     tour360.hotspotElements.push({ hs, el: marker });
   });
+  updateHotspots360Projection();
 }
 
 function updateHotspots360Projection() {
@@ -6540,6 +6945,52 @@ function updateHotspots360Projection() {
     el.style.left = `${(pos.x * 0.5 + 0.5) * w}px`;
     el.style.top = `${(-(pos.y * 0.5) + 0.5) * h}px`;
   });
+
+  if (tour360ActiveInfoAnchor) {
+    const card = document.getElementById('tour360-info-card');
+    if (!card?.classList.contains('open') || tour360ActiveInfoAnchor.style.display === 'none') {
+      hideTour360InfoCard();
+    } else if (!tour360.isUserInteracting) {
+      positionTour360InfoCard(tour360ActiveInfoAnchor);
+    }
+  }
+}
+
+function computeTour360SphereCoords(e) {
+  const rect = tour360.renderer.domElement.getBoundingClientRect();
+  const mouse = new THREE.Vector2(
+    ((e.clientX - rect.left) / rect.width) * 2 - 1,
+    -((e.clientY - rect.top) / rect.height) * 2 + 1
+  );
+  const rc = new THREE.Raycaster();
+  rc.setFromCamera(mouse, tour360.camera);
+  const d = rc.ray.direction.clone().normalize();
+  const clampedY = Math.max(-1, Math.min(1, d.y));
+  return {
+    lon: THREE.MathUtils.radToDeg(Math.atan2(d.z, d.x)),
+    lat: THREE.MathUtils.radToDeg(Math.asin(clampedY))
+  };
+}
+
+function openInfo360Modal(e, editIndex = null) {
+  const room = state.rooms360.find((r) => r.id === state.activeRoom360Id);
+  const existing = (editIndex !== null && room) ? room.hotspots[editIndex] : null;
+  state.editingInfo360Index = existing ? editIndex : null;
+
+  if (!existing && e && tour360.renderer) {
+    state.pendingHotspotCoords = computeTour360SphereCoords(e);
+  }
+
+  const heading = document.getElementById('hs360-info-modal-title');
+  const titleInp = document.getElementById('hs360-info-input-title');
+  const descInp = document.getElementById('hs360-info-input-desc');
+  const colInp = document.getElementById('hs360-info-input-color');
+
+  if (heading) heading.textContent = existing ? '✏️ Editar Información 360°' : 'ℹ️ Añadir Información en Foto 360°';
+  if (titleInp) titleInp.value = existing?.label || '';
+  if (descInp) descInp.value = existing?.description || '';
+  if (colInp) colInp.value = existing?.color || '#f5d77f';
+  document.getElementById('modal-hs360-info')?.classList.add('open');
 }
 
 function openHotspot360Modal(e, editIndex = null) {
@@ -8195,6 +8646,16 @@ async function switchView(viewName, allowTransition = false, skipHistory = false
     setNavDockExpanded(false);
     document.querySelectorAll('.nav-btn[data-view]').forEach((btn) => btn.classList.toggle('active', btn.dataset.view === viewName));
     document.querySelectorAll('.view-panel').forEach((panel) => panel.classList.toggle('active', panel.id === `view-${viewName}`));
+    if (viewName !== 'tour360') {
+      hideTour360InfoCard();
+      state.isPlacingInfo360 = false;
+      state.isPlacingHotspot360 = false;
+      document.getElementById('btn-360-add-info')?.classList.remove('active');
+      document.getElementById('btn-360-add-hotspot')?.classList.remove('active');
+      const hsHint = document.getElementById('hotspot-place-hint');
+      if (hsHint) hsHint.style.display = 'none';
+      if (tour360.renderer) tour360.renderer.domElement.style.cursor = 'grab';
+    }
     if (viewName !== 'masterplan') {
       document.body.classList.remove('has-exterior-360-btn');
       if (state.isDrawingPolygon) resetPolygonDrawingState(false);
@@ -9513,25 +9974,109 @@ function bindEvents() {
     });
   });
 
-  let directPointDraft = { coords: { x: 50, y: 50 }, fileUrl: null, fileMediaKey: null, rebarUrl: null, rebarMediaKey: null, fileName: '' };
-  const openDirectPlanPointModal = (coords) => {
-    directPointDraft = { coords: { x: coords.x, y: coords.y }, fileUrl: null, fileMediaKey: null, rebarUrl: null, rebarMediaKey: null, fileName: '' };
+  let directPointDraft = {
+    editId: null,
+    coords: { x: 50, y: 50 },
+    fileUrl: null,
+    fileMediaKey: null,
+    rebarUrl: null,
+    rebarMediaKey: null,
+    targetRoom360Id: null,
+    createdRoom360Id: null,
+    fileName: ''
+  };
+
+  const populateDirectPoint360Select = (selectedId = '') => {
+    const sel360 = document.getElementById('dpp-existing-360');
+    if (!sel360) return;
+    sel360.innerHTML = '';
+    const emptyOpt = document.createElement('option');
+    emptyOpt.value = '';
+    emptyOpt.textContent = '— Sube una nueva imagen 360° abajo o elige una existente —';
+    sel360.appendChild(emptyOpt);
+    (state.rooms360 || []).forEach((r, idx) => {
+      const opt = document.createElement('option');
+      opt.value = r.id;
+      opt.textContent = `${idx + 1}. ${r.name || 'Vista 360°'}`;
+      sel360.appendChild(opt);
+    });
+    if (selectedId && (state.rooms360 || []).some((r) => r.id === selectedId)) {
+      sel360.value = selectedId;
+    } else {
+      sel360.value = '';
+    }
+  };
+
+  const syncDirectPointTypeUI = () => {
+    const typeVal = document.getElementById('dpp-input-type')?.value || 'photo';
+    const fileWrap = document.getElementById('dpp-file-wrap');
+    const rebarWrap = document.getElementById('dpp-rebar-wrap');
+    const ex360Wrap = document.getElementById('dpp-existing-360-wrap');
+    const fileLbl = document.getElementById('dpp-file-lbl');
+    const rebarLbl = document.getElementById('dpp-rebar-lbl');
+    const fileInp = document.getElementById('dpp-upload-file');
+
+    if (fileWrap) fileWrap.style.display = typeVal === 'label' ? 'none' : 'flex';
+    if (rebarWrap) rebarWrap.style.display = typeVal === 'photo' ? 'inline-flex' : 'none';
+    if (ex360Wrap) ex360Wrap.style.display = typeVal === 'tour360' ? 'flex' : 'none';
+    if (fileInp) {
+      fileInp.accept = typeVal === 'pdf' ? '.pdf,application/pdf' : (typeVal === 'tour360' ? 'image/*' : 'image/*,.pdf,application/pdf');
+    }
+    if (rebarLbl && !directPointDraft.rebarUrl) {
+      rebarLbl.textContent = isStructuresProject()
+        ? 'Opcional: 2da Imagen (Con Armadura)'
+        : 'Opcional: 2da Imagen (Nocturna)';
+    }
+    if (fileLbl && !directPointDraft.fileName) {
+      if (typeVal === 'pdf') fileLbl.textContent = 'Subir Archivo PDF';
+      else if (typeVal === 'tour360') fileLbl.textContent = 'Subir Nueva Imagen Panorámica 360° HD';
+      else fileLbl.textContent = 'Subir Foto / Imagen';
+    }
+  };
+
+  const openDirectPlanPointModal = (coords, editPointId = null) => {
+    const existing = editPointId
+      ? (state.planPoints || []).find((p) => p && p.id === editPointId)
+      : null;
+
+    directPointDraft = {
+      editId: existing ? existing.id : null,
+      coords: existing ? { ...(existing.coords || { x: 50, y: 50 }) } : { x: coords?.x ?? 50, y: coords?.y ?? 50 },
+      fileUrl: existing?.fileUrl || null,
+      fileMediaKey: existing?.fileMediaKey || null,
+      rebarUrl: existing?.rebarUrl || null,
+      rebarMediaKey: existing?.rebarMediaKey || null,
+      targetRoom360Id: existing?.targetRoom360Id || null,
+      createdRoom360Id: null,
+      fileName: existing?.fileUrl ? 'Archivo cargado actual' : ''
+    };
+
+    const heading = document.getElementById('dpp-modal-heading');
     const lblInp = document.getElementById('dpp-input-label');
+    const descInp = document.getElementById('dpp-input-desc');
     const typeSel = document.getElementById('dpp-input-type');
     const colInp = document.getElementById('dpp-input-color');
     const fileLbl = document.getElementById('dpp-file-lbl');
     const rebarLbl = document.getElementById('dpp-rebar-lbl');
-    const rebarWrap = document.getElementById('dpp-rebar-wrap');
     const coordsLbl = document.getElementById('dpp-coords-lbl');
-    if (lblInp) lblInp.value = '';
-    if (typeSel) typeSel.value = 'photo';
-    if (colInp) colInp.value = '#38bdf8';
-    if (fileLbl) fileLbl.textContent = 'Subir Imagen o PDF';
-    if (rebarLbl) rebarLbl.textContent = 'Opcional: 2da Imagen (Con Armadura)';
-    if (rebarWrap) rebarWrap.style.display = 'inline-flex';
-    if (coordsLbl) coordsLbl.textContent = `Coordenadas en plano: ${coords.x}%, ${coords.y}%`;
+
+    if (heading) heading.textContent = existing ? '✏️ Editar Botón en Planta' : '📍 Añadir Botón en Planta';
+    if (lblInp) lblInp.value = existing?.label || '';
+    if (descInp) descInp.value = existing?.description || '';
+    if (typeSel) typeSel.value = existing?.actionType || 'photo';
+    if (colInp) colInp.value = existing?.color || '#38bdf8';
+    if (fileLbl) fileLbl.textContent = existing?.fileUrl ? '✅ Archivo cargado (toca para cambiar)' : 'Subir Foto / Imagen';
+    if (rebarLbl) {
+      rebarLbl.textContent = existing?.rebarUrl
+        ? '✅ 2da Imagen cargada (toca para cambiar)'
+        : (isStructuresProject() ? 'Opcional: 2da Imagen (Con Armadura)' : 'Opcional: 2da Imagen (Nocturna)');
+    }
+    populateDirectPoint360Select(existing?.targetRoom360Id || '');
+    syncDirectPointTypeUI();
+    if (coordsLbl) coordsLbl.textContent = `Coordenadas en plano: ${directPointDraft.coords.x}%, ${directPointDraft.coords.y}%`;
     document.getElementById('modal-direct-plan-point')?.classList.add('open');
   };
+  openDirectPlanPointModalFn = openDirectPlanPointModal;
 
   document.getElementById('btn-add-direct-plan-point')?.addEventListener('click', () => {
     if (!isEditor()) return;
@@ -9547,33 +10092,76 @@ function bindEvents() {
     document.body.classList.add('placing-plan-point');
     document.getElementById('plan-point-place-banner')?.classList.add('active');
     if (state.activeView !== 'masterplan') switchView('masterplan', false, true);
-    showToast('Haz clic sobre el Plano en Planta para ubicar el punto a Imagen o PDF');
+    showToast('Haz clic sobre la imagen de planta para ubicar el botón (Etiqueta, Foto, 360° o PDF)');
   });
 
-  document.getElementById('dpp-input-type')?.addEventListener('change', (e) => {
-    const isPdf = e.target.value === 'pdf';
-    const rebarWrap = document.getElementById('dpp-rebar-wrap');
-    const fileLbl = document.getElementById('dpp-file-lbl');
-    if (rebarWrap) rebarWrap.style.display = isPdf ? 'none' : 'inline-flex';
-    if (fileLbl && !directPointDraft.fileName) {
-      fileLbl.textContent = isPdf ? 'Subir Archivo PDF' : 'Subir Imagen';
-    }
+  document.getElementById('dpp-input-type')?.addEventListener('change', () => {
+    syncDirectPointTypeUI();
   });
+
+  document.getElementById('dpp-existing-360')?.addEventListener('change', (e) => {
+    directPointDraft.targetRoom360Id = e.target.value || null;
+  });
+
+  const cleanupPendingCreated360Room = () => {
+    if (!directPointDraft.createdRoom360Id) return;
+    const orphanId = directPointDraft.createdRoom360Id;
+    directPointDraft.createdRoom360Id = null;
+    if (Array.isArray(state.rooms360)) {
+      const idx = state.rooms360.findIndex((r) => r && r.id === orphanId);
+      if (idx >= 0) {
+        state.rooms360.splice(idx, 1);
+        renderNumbered360Bar();
+      }
+    }
+  };
 
   document.getElementById('dpp-upload-file')?.addEventListener('change', async (e) => {
     const file = e.target.files?.[0];
     if (!file) return;
-    const isPdf = file.type === 'application/pdf' || /\.pdf$/i.test(file.name);
     const typeSel = document.getElementById('dpp-input-type');
+    const currentType = typeSel?.value || 'photo';
+    const isPdf = file.type === 'application/pdf' || /\.pdf$/i.test(file.name);
+
+    if (currentType === 'tour360' && !isPdf) {
+      cleanupPendingCreated360Room();
+      const customName = (document.getElementById('dpp-input-label')?.value || '').trim() || file.name.replace(/\.[^.]+$/, '');
+      const newId = `room-plan-${Date.now()}-${Math.random().toString(36).slice(2, 5)}`;
+      const mediaKey = `pano360-${newId}`;
+      const url = await saveMediaBlob(mediaKey, file);
+      const scopeLvl = state.activeLevelId && state.activeLevelId !== 'facade' ? state.activeLevelId : null;
+      if (!Array.isArray(state.rooms360)) state.rooms360 = [];
+      state.rooms360.push({
+        id: newId,
+        levelId: scopeLvl,
+        name: customName,
+        subtitle: 'Panorama 360° HD',
+        customImageUrl: url,
+        mediaKey,
+        hotspots: []
+      });
+      directPointDraft.targetRoom360Id = newId;
+      directPointDraft.createdRoom360Id = newId;
+      directPointDraft.fileUrl = url;
+      directPointDraft.fileMediaKey = mediaKey;
+      directPointDraft.fileName = file.name;
+      populateDirectPoint360Select(newId);
+      renderNumbered360Bar();
+      const fileLbl = document.getElementById('dpp-file-lbl');
+      if (fileLbl) fileLbl.textContent = `🌐 360° lista: ${file.name}`;
+      e.target.value = '';
+      return;
+    }
+
+    cleanupPendingCreated360Room();
     if (typeSel) {
       typeSel.value = isPdf ? 'pdf' : 'photo';
-      const rebarWrap = document.getElementById('dpp-rebar-wrap');
-      if (rebarWrap) rebarWrap.style.display = isPdf ? 'none' : 'inline-flex';
     }
     const key = `planpt-${Date.now()}-${Math.random().toString(36).slice(2, 6)}${isPdf ? '.pdf' : ''}`;
     directPointDraft.fileUrl = await saveMediaBlob(key, file);
     directPointDraft.fileMediaKey = key;
     directPointDraft.fileName = file.name;
+    syncDirectPointTypeUI();
     const fileLbl = document.getElementById('dpp-file-lbl');
     if (fileLbl) fileLbl.textContent = `✅ ${file.name}`;
     e.target.value = '';
@@ -9586,39 +10174,78 @@ function bindEvents() {
     directPointDraft.rebarUrl = await saveMediaBlob(key, file);
     directPointDraft.rebarMediaKey = key;
     const rebarLbl = document.getElementById('dpp-rebar-lbl');
-    if (rebarLbl) rebarLbl.textContent = `🔩 ${file.name}`;
+    if (rebarLbl) rebarLbl.textContent = `✅ ${file.name}`;
     e.target.value = '';
   });
 
-  const closeDppModal = () => document.getElementById('modal-direct-plan-point')?.classList.remove('open');
-  document.getElementById('btn-close-dpp-modal')?.addEventListener('click', closeDppModal);
-  document.getElementById('btn-cancel-dpp-modal')?.addEventListener('click', closeDppModal);
+  const closeDppModal = (saved = false) => {
+    if (!saved) cleanupPendingCreated360Room();
+    document.getElementById('modal-direct-plan-point')?.classList.remove('open');
+  };
+  document.getElementById('btn-close-dpp-modal')?.addEventListener('click', () => closeDppModal(false));
+  document.getElementById('btn-cancel-dpp-modal')?.addEventListener('click', () => closeDppModal(false));
   document.getElementById('btn-save-dpp-modal')?.addEventListener('click', () => {
     if (!isEditor()) return;
-    const label = (document.getElementById('dpp-input-label')?.value || '').trim() || 'Detalle en Plano';
-    const actionType = document.getElementById('dpp-input-type')?.value === 'pdf' ? 'pdf' : 'photo';
+    const actionType = document.getElementById('dpp-input-type')?.value || 'photo';
+    const label = (document.getElementById('dpp-input-label')?.value || '').trim() || (actionType === 'label' ? 'Etiqueta' : (actionType === 'tour360' ? 'Vista 360°' : 'Detalle en Planta'));
+    const description = (document.getElementById('dpp-input-desc')?.value || '').trim();
     const color = document.getElementById('dpp-input-color')?.value || '#38bdf8';
-    if (!directPointDraft.fileUrl) {
-      showToast(actionType === 'pdf' ? 'Sube un archivo PDF para este punto' : 'Sube una imagen para este punto');
-      return;
+    const selected360Id = document.getElementById('dpp-existing-360')?.value || directPointDraft.targetRoom360Id || null;
+
+    if (actionType === 'tour360') {
+      if (!selected360Id) {
+        showToast('Sube una imagen 360° o selecciona una vista 360° existente');
+        return;
+      }
+      if (directPointDraft.createdRoom360Id) {
+        const createdRoom = (state.rooms360 || []).find((r) => r.id === directPointDraft.createdRoom360Id);
+        if (createdRoom && label) createdRoom.name = label;
+      }
+    } else if (actionType === 'photo' || actionType === 'pdf') {
+      if (!directPointDraft.fileUrl) {
+        showToast(actionType === 'pdf' ? 'Sube un archivo PDF para este botón' : 'Sube una foto / imagen para este botón');
+        return;
+      }
     }
+
     if (!Array.isArray(state.planPoints)) state.planPoints = [];
-    state.planPoints.push({
-      id: `dp-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+    const payload = {
       levelId: state.activeLevelId || 'facade',
+      is2DPlan: Boolean(state.is2DPlanMode),
       label,
+      description,
       actionType,
       color,
       coords: { ...directPointDraft.coords },
-      fileUrl: directPointDraft.fileUrl,
-      fileMediaKey: directPointDraft.fileMediaKey,
+      fileUrl: (actionType === 'photo' || actionType === 'pdf') ? directPointDraft.fileUrl : null,
+      fileMediaKey: (actionType === 'photo' || actionType === 'pdf') ? directPointDraft.fileMediaKey : null,
       rebarUrl: actionType === 'photo' ? directPointDraft.rebarUrl : null,
-      rebarMediaKey: actionType === 'photo' ? directPointDraft.rebarMediaKey : null
-    });
+      rebarMediaKey: actionType === 'photo' ? directPointDraft.rebarMediaKey : null,
+      targetRoom360Id: actionType === 'tour360' ? selected360Id : null
+    };
+
+    if (directPointDraft.editId) {
+      const idx = state.planPoints.findIndex((p) => p && p.id === directPointDraft.editId);
+      if (idx >= 0) {
+        state.planPoints[idx] = {
+          ...state.planPoints[idx],
+          ...payload,
+          levelId: state.planPoints[idx].levelId,
+          is2DPlan: Boolean(state.planPoints[idx].is2DPlan)
+        };
+      }
+    } else {
+      state.planPoints.push({
+        id: `dp-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+        ...payload
+      });
+    }
+
+    directPointDraft.createdRoom360Id = null;
     savePersistedState();
-    closeDppModal();
+    closeDppModal(true);
     renderMasterplanOverlays();
-    showToast(`Punto "${label}" colocado sobre el Plano en Planta`);
+    showToast(directPointDraft.editId ? `Botón "${label}" actualizado` : `Botón "${label}" colocado sobre la planta`);
   });
 
   const sceneFrame = document.getElementById('scene-frame');
@@ -9788,6 +10415,24 @@ function bindEvents() {
   document.getElementById('btn-cancel-poly-modal').addEventListener('click', () => document.getElementById('modal-polygon-editor').classList.remove('open'));
 
   // Drawer Controls
+  document.getElementById('drawer-assign-target-level')?.addEventListener('change', (e) => {
+    if (!isEditor()) return;
+    const unit = state.units.find((u) => u.id === state.selectedUnitId);
+    if (!unit) return;
+    const nextTargetId = e.target.value;
+    const targetLvl = state.levels.find((l) => l.id === nextTargetId);
+    if (!targetLvl) return;
+    unit.targetLevelId = nextTargetId;
+    const effectiveScope = (unit.levelId && unit.levelId !== 'facade') ? unit.levelId : nextTargetId;
+    const scopedRooms = getRooms360ForScope(effectiveScope);
+    if (!unit.defaultRoom360 || !scopedRooms.some((r) => r.id === unit.defaultRoom360)) {
+      unit.defaultRoom360 = scopedRooms[0]?.id || null;
+    }
+    savePersistedState();
+    selectUnit(unit.id, false);
+    renderUnitsCatalog();
+    showToast(`Piso destino asignado: "${targetLvl.name}"`);
+  });
   document.querySelectorAll('[data-set-status]').forEach((btn) => {
     btn.addEventListener('click', () => {
       if (!isEditor()) return;
@@ -9839,6 +10484,8 @@ function bindEvents() {
   });
   document.getElementById('btn-poly-modal-create-floor')?.addEventListener('click', () => {
     openFloorCreatorModal(null, { linkToPolygonModal: true });
+    const fcModal = document.getElementById('modal-floor-creator');
+    if (fcModal) fcModal.style.zIndex = '240';
   });
 
   // Dynamic Custom Lines & Custom Buttons Builders inside #modal-polygon-editor
@@ -10451,9 +11098,97 @@ function bindEvents() {
 
   document.getElementById('btn-360-add-hotspot').addEventListener('click', (e) => {
     if (!isEditor()) return;
+    state.isPlacingInfo360 = false;
+    document.getElementById('btn-360-add-info')?.classList.remove('active');
     state.isPlacingHotspot360 = !state.isPlacingHotspot360;
     e.currentTarget.classList.toggle('active', state.isPlacingHotspot360);
-    document.getElementById('hotspot-place-hint').style.display = state.isPlacingHotspot360 ? 'block' : 'none';
+    if (tour360.renderer) tour360.renderer.domElement.style.cursor = state.isPlacingHotspot360 ? 'crosshair' : 'grab';
+    const hint = document.getElementById('hotspot-place-hint');
+    if (hint) {
+      hint.textContent = '👆 Haz clic en el piso o punto del panorama 360° donde deseas ubicar el botón';
+      hint.style.display = state.isPlacingHotspot360 ? 'block' : 'none';
+    }
+  });
+  document.getElementById('btn-360-add-info')?.addEventListener('click', (e) => {
+    if (!isEditor()) return;
+    state.isPlacingHotspot360 = false;
+    document.getElementById('btn-360-add-hotspot')?.classList.remove('active');
+    state.isPlacingInfo360 = !state.isPlacingInfo360;
+    e.currentTarget.classList.toggle('active', state.isPlacingInfo360);
+    if (tour360.renderer) tour360.renderer.domElement.style.cursor = state.isPlacingInfo360 ? 'crosshair' : 'grab';
+    const hint = document.getElementById('hotspot-place-hint');
+    if (hint) {
+      hint.textContent = 'ℹ️ Haz clic sobre cualquier mueble o zona de la foto 360° para fijar la información';
+      hint.style.display = state.isPlacingInfo360 ? 'block' : 'none';
+    }
+  });
+
+  const closeInfo360Modal = () => {
+    state.editingInfo360Index = null;
+    document.getElementById('modal-hs360-info')?.classList.remove('open');
+  };
+  document.getElementById('btn-close-hs360-info')?.addEventListener('click', closeInfo360Modal);
+  document.getElementById('btn-cancel-hs360-info')?.addEventListener('click', closeInfo360Modal);
+  document.getElementById('btn-save-hs360-info')?.addEventListener('click', () => {
+    if (!isEditor()) return;
+    const room = state.rooms360.find((r) => r.id === state.activeRoom360Id);
+    const title = (document.getElementById('hs360-info-input-title')?.value || '').trim();
+    const description = (document.getElementById('hs360-info-input-desc')?.value || '').trim();
+    const color = document.getElementById('hs360-info-input-color')?.value || '#f5d77f';
+    if (!title && !description) {
+      showToast('Escribe al menos un título o una descripción');
+      return;
+    }
+    if (room) {
+      if (!Array.isArray(room.hotspots)) room.hotspots = [];
+      if (state.editingInfo360Index !== null && room.hotspots[state.editingInfo360Index]) {
+        Object.assign(room.hotspots[state.editingInfo360Index], {
+          kind: 'info',
+          label: title || 'Información',
+          description,
+          color
+        });
+        showToast('Información 360° actualizada');
+      } else {
+        room.hotspots.push({
+          kind: 'info',
+          label: title || 'Información',
+          description,
+          color,
+          lon: state.pendingHotspotCoords.lon,
+          lat: state.pendingHotspotCoords.lat
+        });
+        showToast('Información anclada a la foto 360°');
+      }
+      savePersistedState();
+      syncHotspots360DOM();
+    }
+    state.editingInfo360Index = null;
+    state.isPlacingInfo360 = false;
+    document.getElementById('btn-360-add-info')?.classList.remove('active');
+    const hint = document.getElementById('hotspot-place-hint');
+    if (hint) hint.style.display = 'none';
+    document.getElementById('modal-hs360-info')?.classList.remove('open');
+  });
+
+  const infoCardEl = document.getElementById('tour360-info-card');
+  infoCardEl?.addEventListener('mouseenter', () => {
+    if (tour360InfoHideTimer) {
+      clearTimeout(tour360InfoHideTimer);
+      tour360InfoHideTimer = null;
+    }
+  });
+  infoCardEl?.addEventListener('mouseleave', () => {
+    if (!tour360InfoPinned) scheduleHideTour360InfoCard();
+  });
+  document.getElementById('btn-close-t360-info')?.addEventListener('click', (e) => {
+    e.stopPropagation();
+    hideTour360InfoCard();
+  });
+  document.getElementById('tour360-container')?.addEventListener('click', (e) => {
+    if (!e.target.closest('#tour360-info-card, .hotspot-360-marker.is-info-pin')) {
+      hideTour360InfoCard();
+    }
   });
   document.getElementById('hs360-upload-new-target').addEventListener('change', async (e) => {
     if (!isEditor()) return;
