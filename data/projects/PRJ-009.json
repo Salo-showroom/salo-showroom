@@ -259,6 +259,21 @@
       "slabs2Way": true,
       "solidSlabs": true,
       "dropPanelSlabs": true
+    },
+    "facade": {
+      "availability": true,
+      "name": true,
+      "area": false,
+      "rooms": false,
+      "baths": false,
+      "kitchen": false,
+      "price": false,
+      "pinButton": false,
+      "columns": true,
+      "beams": true,
+      "slabs2Way": true,
+      "solidSlabs": true,
+      "dropPanelSlabs": true
     }
   },
   "imageAdjustments": {
@@ -749,7 +764,7 @@
       "plan2DMediaKey": null,
       "dayMediaKey": null,
       "nightMediaKey": null,
-      "hasTour360": false,
+      "hasTour360": true,
       "transitionType": "none",
       "transitionMediaKey": null,
       "transitionVideoName": null,
@@ -833,7 +848,7 @@
       "plan2DMediaKey": null,
       "dayMediaKey": null,
       "nightMediaKey": null,
-      "hasTour360": false,
+      "hasTour360": true,
       "transitionType": "none",
       "transitionMediaKey": null,
       "transitionVideoName": null,
@@ -1664,7 +1679,7 @@
   "location": {
     "lat": -17.783327,
     "lng": -63.18214,
-    "zoom": 13,
+    "zoom": 14,
     "placeName": "Equipetrol · Santa Cruz",
     "pois": [
       {
