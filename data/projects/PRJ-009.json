@@ -985,17 +985,17 @@
       "customLines": [],
       "customButtons": [],
       "center": {
-        "x": 48.62,
-        "y": 50.57
+        "x": 48.46,
+        "y": 51.61
       },
       "polygon": [
         {
-          "x": 28.9,
-          "y": 42.92
+          "x": 29.2,
+          "y": 44.5
         },
         {
-          "x": 68.33,
-          "y": 42.92
+          "x": 68.4,
+          "y": 45.5
         },
         {
           "x": 68.33,
@@ -1083,8 +1083,8 @@
       "customLines": [],
       "customButtons": [],
       "center": {
-        "x": 49.28,
-        "y": 31.36
+        "x": 48.86,
+        "y": 31.19
       },
       "polygon": [
         {
@@ -1092,12 +1092,12 @@
           "y": 26.9
         },
         {
-          "x": 69.15,
-          "y": 26.9
+          "x": 67.9,
+          "y": 26.4
         },
         {
-          "x": 69.15,
-          "y": 35.82
+          "x": 68.3,
+          "y": 35.6
         },
         {
           "x": 29.41,
@@ -1132,8 +1132,8 @@
       "customLines": [],
       "customButtons": [],
       "center": {
-        "x": 45.13,
-        "y": 23.42
+        "x": 47.41,
+        "y": 23.64
       },
       "polygon": [
         {
@@ -1141,12 +1141,12 @@
           "y": 19.43
         },
         {
-          "x": 61.06,
-          "y": 19.43
+          "x": 65.3,
+          "y": 19.6
         },
         {
-          "x": 61.3,
-          "y": 27
+          "x": 65.5,
+          "y": 27.7
         },
         {
           "x": 29.6,
@@ -1181,13 +1181,13 @@
       "customLines": [],
       "customButtons": [],
       "center": {
-        "x": 46.16,
-        "y": 15.44
+        "x": 45.34,
+        "y": 15.84
       },
       "polygon": [
         {
-          "x": 31.36,
-          "y": 11.71
+          "x": 29.6,
+          "y": 12.6
         },
         {
           "x": 60.96,
@@ -1198,8 +1198,8 @@
           "y": 19.17
         },
         {
-          "x": 31.36,
-          "y": 19.17
+          "x": 29.6,
+          "y": 19.9
         }
       ]
     }
@@ -1413,8 +1413,8 @@
           "arrow": "floor-ring",
           "label": "Ir",
           "targetRoomId": "room-plan-1798359755152-cj0",
-          "lon": -160.53521349644748,
-          "lat": -4.129056277732885
+          "lon": -159,
+          "lat": -8.63
         }
       ],
       "customNightImageUrl": null,
@@ -1460,7 +1460,15 @@
       "subtitle": "Panorama 360° HD",
       "customImageUrl": "./media/PRJ-009/pano360-room-plan-1798359946395-et4.jpg",
       "mediaKey": null,
-      "hotspots": [],
+      "hotspots": [
+        {
+          "arrow": "door",
+          "label": "Salir",
+          "targetRoomId": "room-plan-1798359755152-cj0",
+          "lon": -75.24436413333554,
+          "lat": -2.89188417094991
+        }
+      ],
       "customNightImageUrl": null,
       "nightMediaKey": null
     },
@@ -1471,7 +1479,15 @@
       "subtitle": "Panorama 360° HD",
       "customImageUrl": "./media/PRJ-009/pano360-room-plan-1798359975846-bdr.jpg",
       "mediaKey": null,
-      "hotspots": [],
+      "hotspots": [
+        {
+          "arrow": "door",
+          "label": "Salir",
+          "targetRoomId": "room-plan-1798359704092-4xf",
+          "lon": -98.43117519569377,
+          "lat": -1.9550321024572277
+        }
+      ],
       "customNightImageUrl": null,
       "nightMediaKey": null
     },
@@ -1482,7 +1498,15 @@
       "subtitle": "Panorama 360° HD",
       "customImageUrl": "./media/PRJ-009/pano360-room-plan-1798360406986-w4e.jpg",
       "mediaKey": null,
-      "hotspots": [],
+      "hotspots": [
+        {
+          "arrow": "door",
+          "label": "Salir",
+          "targetRoomId": "room-plan-1798359755152-cj0",
+          "lon": -106.57867380458917,
+          "lat": -2.311275964364701
+        }
+      ],
       "customNightImageUrl": null,
       "nightMediaKey": null
     },
